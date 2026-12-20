@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When Does MVO Fail? — Two-Asset Theory &amp; VN30 Validation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230A0A0C'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23C6FF00' font-family='serif' font-weight='bold'>M*</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ==================== SLIDE 1: BUSINESSWEEK COVER (OBSIDIAN) ==================== -->
+    <section class="slide theme-obsidian active" id="slide-1" data-title="Cover: When Does MVO Fail?">
+      <header class="ed-topbar">
+        <span class="ed-section accent-lime">QUANTITATIVE FINANCE · VN30 RESEARCH (2016–2026)</span>
+        <span class="ed-page-tag">ISSUE 01 · FUNNY MONEY EDITION</span>
+      </header>
+      <div class="slide-body">
+        <div class="cover-grid">
+          <div>
+            <div class="cover-issue" data-step="1">EXACT TWO-ASSET THEORY (N = 2) × LIVE VN30 DATA</div>
+            <h1 class="cover-headline">When Does <em>Mean-Variance</em> Optimization Fail?</h1>
+            <p class="cover-sub">A closed-form sample-size threshold separating Nobel-Prize portfolio optimization from a naive 50/50 coin flip — and why real emerging markets break the stationary rule.</p>
+            <div class="cover-formula-bar" data-step="2">
+              <span class="mono-label accent-lime">THE EXACT LINE</span>
+              <span>$$M > M^* = \frac{D}{\Delta_{\text{CE}}^2}$$</span>
+            </div>
+          </div>
+          <div class="brutal-photo" data-step="1">
+            <img src="assets/memes/stonks_clean.png" alt="Quant Stonks" />
+            <div class="brutal-caption">FIG 0.1 — QUANT STONKS ONLY GO UP WHEN M &gt; M*</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: 50/50 SPLIT HOOK ==================== -->
+    <section class="slide theme-split" id="slide-2" data-title="The Hook: Nobel Prize vs. 50/50">
+      <div class="split-full hook-split">
+        <div class="split-pane split-dark hook-pane">
+          <header class="hook-head">
+            <span class="mono-label accent-lime">CONTENDER A · HARRY MARKOWITZ (1990 NOBEL PRIZE)</span>
+            <div class="split-big-num accent-lime hook-title">MVO</div>
+          </header>
+          <figure class="hook-meme hook-meme-dark" data-step="1">
+            <img src="assets/memes/markowitz_nobel_1.jpg" alt="Harry Markowitz receiving the 1990 Nobel Prize" />
+          </figure>
+          <div class="hook-rule hook-rule-lime" data-step="2">
+            <div class="hook-rule-label"><span>HOW IT PICKS WEIGHTS</span><span>DATA-DRIVEN OPTIMISATION</span></div>
+            <div class="hook-rule-math">$$\hat{w}_{\text{MVO}} = \arg\max_{w \in \mathcal{W}} \Bigl\{ w^\top \hat{\mu} - \frac{\gamma}{2}\, w^\top \Sigma\, w \Bigr\}$$</div>
+            <p class="hook-rule-note">Plugs the estimated moments $(\hat{\mu}, \Sigma)$ into a mean–variance optimiser.</p>
+          </div>
+        </div>
+        <div class="split-pane split-light hook-pane">
+          <header class="hook-head">
+            <span class="mono-label accent-red">CONTENDER B · NAIVE EQUAL WEIGHTING ($1/N$)</span>
+            <div class="split-big-num hook-title">50 / 50</div>
+          </header>
+          <figure class="hook-meme hook-meme-light" data-step="1">
+            <img src="assets/memes/naive_5050_clean.png" alt="Naive 50/50 Doge Meme" />
+          </figure>
+          <div class="hook-rule hook-rule-red" data-step="2">
+            <div class="hook-rule-label"><span>HOW IT PICKS WEIGHTS</span><span>ZERO ESTIMATION</span></div>
+            <div class="hook-rule-math">$$w_{\text{EW}} = \Bigl(\tfrac{1}{2},\; \tfrac{1}{2}\Bigr)^\top$$</div>
+            <p class="hook-rule-note">Ignores every return and risk estimate — splits capital evenly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: LIT REVIEW I — UTILITY FOUNDATION (NEWSPRINT) ==================== -->
+    <section class="slide theme-newsprint" id="slide-3" data-title="Literature Review I: Why Quadratic Utility?">
+      <header class="ed-topbar">
+        <span class="ed-section">LITERATURE REVIEW · PART A</span>
+        <span class="ed-page-tag">WHY MEAN-VARIANCE UTILITY?</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title">Theoretical Lineage Behind $U(w) = \mu_p - \frac{\gamma}{2}\sigma_p^2$</h2>
+        <div class="ed-3col">
+          <div class="ed-col" data-step="1">
+            <div class="ed-year">1952</div>
+            <div class="ed-author">MARKOWITZ · JOURNAL OF FINANCE</div>
+            <p>Formulated <strong>Portfolio Selection</strong> as $\min_w \frac{1}{2}w^\top\Sigma w$ subject to $w^\top\mu = \mu_{\text{target}}$. Assumes true moments $(\mu, \Sigma)$ are known — ignoring estimation error.</p>
+          </div>
+          <div class="ed-col col-green" data-step="2">
+            <div class="ed-year accent-green">1979</div>
+            <div class="ed-author">LEVY &amp; MARKOWITZ (AER) · KROLL ET AL. (1984, JF)</div>
+            <p>2nd-order Taylor expansion of any concave $u(W)$ around $\mathbb{E}[W]$ yields $\mathbb{E}[u(W)] \approx u(\mathbb{E}[W]) + \frac{1}{2}u''(\mathbb{E}[W])\sigma_W^2$. Empirically tracks CRRA, log, and power utility closely — though it omits skewness/kurtosis.</p>
+          </div>
+          <div class="ed-col col-red" data-step="3">
+            <div class="ed-year accent-red">1980</div>
+            <div class="ed-author">MERTON (JFE) · MICHAUD (1989, FAJ)</div>
+            <p><strong>Merton's "Mean-Blur":</strong> estimating $\mu$ depends on total time span $T$ (not sampling frequency), unlike $\Sigma$. Michaud (1989) dubbed plug-in MVO an <em>"estimation-error maximizer"</em> — justifying our known-$\Sigma$, unknown-$\mu$ setup (A3).</p>
+          </div>
+        </div>
+        <div class="ed-math-strip" data-step="3">
+          <span class="mono-label">TAYLOR-JUSTIFIED OBJECTIVE</span>
+          <span>$$\max_{w \in \mathcal{W}} \; U(w) = w^\top \mu - \frac{\gamma}{2} w^\top \Sigma w$$</span>
+          <span class="mono-label accent-green">EQUIVALENT TO MARKOWITZ (THM 1)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: LIT REVIEW II — DEMIGUEL (2009) & 3 GAPS (NEWSPRINT) ==================== -->
+    <section class="slide theme-newsprint" id="slide-4" data-title="Literature Review II: DeMiguel (2009) & Research Gaps">
+      <header class="ed-topbar">
+        <span class="ed-section">LITERATURE REVIEW · PART B</span>
+        <span class="ed-page-tag">DEMIGUEL, GARLAPPI &amp; UPPAL (2009, RFS) &amp; KAN–ZHOU (2007)</span>
+      </header>
+      <div class="slide-body">
+        <div class="gap-grid">
+          <div data-step="1">
+            <span class="mono-label accent-red">DEMIGUEL, GARLAPPI &amp; UPPAL (2009, RFS) · PROP. 1</span>
+            <h2 class="display-title" style="font-size:1.75rem; margin:6px 0 10px;">Exact Analytical Condition — Case 1 (Eq. 23)</h2>
+            <p style="font-size:0.88rem; line-height:1.48; color:#334155; margin-bottom:12px;">Evaluated <strong>14 models</strong> across <strong>7 US datasets</strong> ($M=60, 120$ mo): none consistently beats $1/N$. Under known $\Sigma$ and unknown $\mu$ (unconstrained risky + risk-free weights $x^* = \gamma^{-1}\Sigma^{-1}\mu$), MVO beats $1/N$ iff:</p>
+            <div style="background:#ECE8DF; border-left:4px solid var(--crash-red); padding:12px 16px; margin-bottom:12px;">
+              <span class="mono-label" style="color:#475569;">CASE 1: KNOWN $\Sigma$, UNKNOWN $\mu$ (PROP. 1, EQ. 23)</span>
+              <div style="margin-top:6px;">$$S_*^2 - S_{\text{ew}}^2 - \frac{N}{M} &gt; 0 \iff M &gt; \frac{N}{S_*^2 - S_{\text{ew}}^2}$$</div>
+              <p style="font-size:0.78rem; color:#475569; margin-top:6px;">where $S_*^2 = \mu^\top\Sigma^{-1}\mu$ (tangency) and $S_{\text{ew}}^2 = (\mathbf{1}^\top\mu)^2 / (\mathbf{1}^\top\Sigma\mathbf{1})$ ($1/N$).</p>
+            </div>
+            <div style="background:#F4EFE4; border-left:4px solid var(--fed-green); padding:10px 14px;">
+              <span class="mono-label accent-green">BRIDGE TO OUR $N=2$ RISKY-ONLY SETTING</span>
+              <p style="font-size:0.8rem; color:#334155; margin-top:4px; line-height:1.42;">Imposing $w_A + w_B = 1$ (no risk-free asset) cuts degrees of freedom from $N$ to $N-1 = 1$, transforming DGU's $N/(S_*^2 - S_{\text{ew}}^2)$ into our exact primitive-moment threshold $M^* = D/\Delta_{\text{CE}}^2$.</p>
+            </div>
+          </div>
+          <div>
+            <span class="mono-label accent-green" style="display:block; margin-bottom:10px;">3 LIMITATIONS OF DGU (2009) ADDRESSED HERE</span>
+            <div class="gap-list">
+              <div class="gap-item" data-step="2">
+                <div class="gap-num">01</div>
+                <div>
+                  <h3>Prop. 1 Excludes Long-Only / Budget-Constrained Simplex</h3>
+                  <p>DGU's theorem requires unconstrained tangency weights with a risk-free asset (allowing short sales). For constrained models ($w \ge 0, \mathbf{1}^\top w = 1$), DGU has <strong>no analytical proof</strong> and falls back to Monte Carlo simulation.</p>
+                </div>
+              </div>
+              <div class="gap-item" data-step="3">
+                <div class="gap-num">02</div>
+                <div>
+                  <h3>Aggregate Tangency Sharpe Gap $\rightarrow$ Primitive Pair Moments</h3>
+                  <p>Prop. 1 collapses performance into $S_*^2 - S_{\text{ew}}^2$ (requiring a risk-free rate). Isolating fully-invested $N=2$ removes 1 d.f., yielding $\mathbb{E}[L_{\text{MVO}}]=\frac{1}{2\gamma M}$ and transparent $M^* = D/\Delta_{\text{CE}}^2$ in primitive moments.</p>
+                </div>
+              </div>
+              <div class="gap-item" data-step="4">
+                <div class="gap-num">03</div>
+                <div>
+                  <h3>Stationary $O(1/M)$ Convergence $\rightarrow$ Failure Diagnostics</h3>
+                  <p>Prop. 1 assumes stationary i.i.d. normality (strictly decreasing loss for $M &gt; N+4$) and does not dissect pair-level breakdowns. On <strong>VN30</strong>, we audit A1–A5 + Block Bootstrap to diagnose when large $M$ fails.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: RESEARCH GOAL, EMPIRICAL ROLE & DISCLAIMER (OBSIDIAN) ==================== -->
+    <section class="slide theme-obsidian" id="slide-goal" data-title="Research Goal, Lower Bound &amp; Disclaimer">
+      <header class="ed-topbar">
+        <span class="ed-section accent-lime">RESEARCH OBJECTIVE · SCOPE &amp; BOUNDARIES</span>
+        <span class="ed-page-tag">WHAT THIS STUDY DOES — AND DOES NOT — CLAIM</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="font-size:clamp(2.0rem, 3.3vw, 2.85rem); margin-bottom:18px;">Three Pillars of Our Study</h2>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; align-items:stretch;">
+          <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(198,255,0,0.35); border-top:4px solid var(--acid-lime); padding:20px 22px; display:flex; flex-direction:column; gap:10px;" data-step="1">
+            <span class="mono-label accent-lime">01 · CLOSED-FORM THRESHOLD</span>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; color:#F8FAFC;">Exact Analytical Cutoff $M^*$</h3>
+            <p style="font-size:0.9rem; line-height:1.52; color:#CBD5E1;">Derive a closed-form sample-size threshold $M^* = D / \Delta_{\text{CE}}^2$ in primitive moments $(\mu, \Sigma, \gamma)$ specifying when two-asset plug-in MVO beats naive 50/50 under a stationary i.i.d. distribution.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(56,189,248,0.35); border-top:4px solid #38BDF8; padding:20px 22px; display:flex; flex-direction:column; gap:10px;" data-step="2">
+            <span class="mono-label" style="color:#38BDF8;">02 · EMPIRICAL STRESS TEST</span>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; color:#F8FAFC;">$M^*$ Is Only a Lower Bound</h3>
+            <p style="font-size:0.9rem; line-height:1.52; color:#CBD5E1;">Test $M^*$ on live VN30 equity pairs (2016–2026) to show that $M^*$ is strictly a <strong>stationary lower bound</strong>: necessary when $(\mu, \Sigma)$ stay stable, but insufficient once the return distribution shifts.</p>
+          </div>
+          <div style="background:rgba(239,68,68,0.07); border:1px solid rgba(239,68,68,0.4); border-top:4px solid var(--crash-red); padding:20px 22px; display:flex; flex-direction:column; gap:10px;" data-step="3">
+            <span class="mono-label accent-red">03 · DISCLAIMER</span>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; color:#F8FAFC;">Diagnostic Insight, Not a Trading Rule</h3>
+            <p style="font-size:0.9rem; line-height:1.52; color:#CBD5E1;">This framework illuminates MVO's <strong>statistical constraints</strong> — it is <strong>not</strong> an executable trading method. Computing $M^*$ requires full-process oracle parameters $(\mu, \Sigma)$, unobservable ex-ante.</p>
+          </div>
+        </div>
+        <div style="margin-top:18px; padding:14px 20px; background:rgba(198,255,0,0.08); border-left:4px solid var(--acid-lime); font-size:0.92rem; color:#E2E8F0; line-height:1.45;" data-step="3">
+          <strong style="color:var(--acid-lime);">Core Thesis:</strong> MVO's reliability hinges on the <em>stability of the underlying return distribution</em> — not merely collecting a longer historical window.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: NOTATION & CONVENTIONS (BLACKBOARD) ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-notation" data-title="Part I: Notation &amp; Mathematical Conventions">
+      <header class="ed-topbar">
+        <span class="ed-section accent-yellow">PART I · METHOD — NOTATION &amp; CONVENTIONS</span>
+        <span class="p1-pips" aria-label="Notation"><b>GUIDE</b><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <div class="p1-head">
+            <h2 class="display-title">Notation &amp; Mathematical Conventions</h2>
+            <p class="p1-dek">Quick reference for all symbols used across the two-asset derivation ($N = 2$) and VN30 empirical tests.</p>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; align-items:stretch;">
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.14); border-top:3px solid var(--chalk-cyan); padding:14px 16px;" data-step="1">
+              <span class="p1-kicker" style="color:var(--chalk-cyan);">1. RETURN DISTRIBUTION</span>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.86rem; color:#E2E8F0; line-height:1.4;">
+                <div><strong>$R_t = (R_{A,t}, R_{B,t})^\top$</strong> — daily return vector</div>
+                <div><strong>$\mu = (\mu_A, \mu_B)^\top$</strong> — true expected returns</div>
+                <div><strong>$\Sigma = \begin{pmatrix}\sigma_A^2 &amp; \sigma_{AB}\\ \sigma_{AB} &amp; \sigma_B^2\end{pmatrix}$</strong> — true covariance</div>
+                <div><strong>$D := \sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}$</strong> — spread variance $\text{Var}(R_A - R_B)$</div>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.14); border-top:3px solid var(--chalk-yellow); padding:14px 16px;" data-step="2">
+              <span class="p1-kicker gold">2. WEIGHTS &amp; UTILITY</span>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.86rem; color:#E2E8F0; line-height:1.4;">
+                <div><strong>$x \in [0,1]$</strong> — weight on Asset A ($1-x$ on B)</div>
+                <div><strong>$x^*$</strong> — oracle optimal weight (true $\mu, \Sigma$)</div>
+                <div><strong>$\hat{x}$</strong> — plug-in MVO weight (estimated $\hat{\mu}$)</div>
+                <div><strong>$x_{\text{EW}} = 0.5$</strong> — naive 50/50 benchmark</div>
+                <div><strong>$\gamma &gt; 0$</strong> — risk-aversion parameter</div>
+                <div><strong>$U(x),\; L(x) := U(x^*) - U(x)$</strong> — utility &amp; loss</div>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.14); border-top:3px solid var(--p1-good); padding:14px 16px;" data-step="3">
+              <span class="p1-kicker" style="color:var(--p1-good);">3. ESTIMATION &amp; CUTOFF</span>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.86rem; color:#E2E8F0; line-height:1.4;">
+                <div><strong>$M$</strong> — estimation window length (trading days)</div>
+                <div><strong>$\hat{\mu} = \frac{1}{M}\sum_{t=1}^M R_t$</strong> — sample mean over $M$</div>
+                <div><strong>$e := \hat{\mu} - \mu$</strong> — mean estimation error</div>
+                <div><strong>$\Delta_{\text{CE}}$</strong> — certainty-equivalent spread at $0.5$</div>
+                <div><strong>$M^* := D / \Delta_{\text{CE}}^2$</strong> — stationary break-even cutoff</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="3">
+          <span class="p1-bridge-tag">NEXT</span>
+          <span>With notation fixed, we state the <strong>five standing assumptions (A1–A5)</strong> and the 6-step proof roadmap.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 7: SETUP — ASSUMPTIONS A1–A5 & SIX-STEP ROADMAP ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-5" data-title="Part I Setup: Assumptions A1–A5 &amp; 6-Step Roadmap">
+      <header class="ed-topbar">
+        <span class="ed-section accent-yellow">PART I · THEORETICAL FOUNDATION (N = 2)</span>
+        <span class="p1-pips" aria-label="Setup"><b>SETUP</b><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <div class="p1-head">
+            <h2 class="display-title">Five Assumptions, Six Steps, One Threshold</h2>
+            <p class="p1-dek"><strong>Goal.</strong> Find the exact window $M$ at which plug-in MVO beats 50/50 in true utility: $\;\mathbb{E}[U(\hat{x})] &gt; U(0.5) \iff \mathbb{E}[L_{\text{MVO}}] &lt; L_{\text{EW}}$.</p>
+          </div>
+
+          <div data-step="1">
+            <span class="p1-kicker">STANDING ASSUMPTIONS</span>
+            <div class="p1-assume">
+              <div class="p1-a">
+                <span class="p1-a-code">A1</span>
+                <span class="p1-a-title">Long-only simplex</span>
+                <span class="p1-a-body">$w \ge 0,\; \mathbf{1}^\top w = 1$<br/>$\Rightarrow w = (x,\, 1-x)^\top$</span>
+              </div>
+              <div class="p1-a">
+                <span class="p1-a-code">A2</span>
+                <span class="p1-a-title">i.i.d. returns</span>
+                <span class="p1-a-body">$R_1, \dots, R_M \overset{\text{iid}}{\sim} (\mu, \Sigma)$</span>
+              </div>
+              <div class="p1-a">
+                <span class="p1-a-code">A3</span>
+                <span class="p1-a-title">Known $\Sigma$, unknown $\mu$</span>
+                <span class="p1-a-body">Plug-in $\hat{\mu} = \tfrac{1}{M}\textstyle\sum_{t} R_t$<br/>(Merton 1980)</span>
+              </div>
+              <div class="p1-a">
+                <span class="p1-a-code">A4</span>
+                <span class="p1-a-title">Non-degenerate spread</span>
+                <span class="p1-a-body">$D := \sigma_A^2 + \sigma_B^2 - 2\sigma_{AB} &gt; 0$</span>
+              </div>
+              <div class="p1-a">
+                <span class="p1-a-code">A5</span>
+                <span class="p1-a-title">Risk aversion</span>
+                <span class="p1-a-body">$\gamma &gt; 0$, fixed and known</span>
+              </div>
+            </div>
+          </div>
+
+          <div data-step="2">
+            <span class="p1-kicker">THE PROOF IN SIX STEPS</span>
+            <div class="p1-rail">
+              <div class="p1-rail-node">
+                <span class="p1-rail-dot">1</span>
+                <span class="p1-rail-meta">SLIDES 8–10</span>
+                <span class="p1-rail-title">Utility ≡ Markowitz</span>
+                <span class="p1-rail-eq">$x^*_{\text{Utility}} \equiv x^*_{\text{MVO}},\; \lambda = 1/\gamma$</span>
+              </div>
+              <div class="p1-rail-node">
+                <span class="p1-rail-dot">2</span>
+                <span class="p1-rail-meta">SLIDE 11</span>
+                <span class="p1-rail-title">General loss &amp; EW pivot</span>
+                <span class="p1-rail-eq">$L(x) = \tfrac{\gamma D}{2}(x - x^*)^2$</span>
+              </div>
+              <div class="p1-rail-node">
+                <span class="p1-rail-dot">3</span>
+                <span class="p1-rail-meta">SLIDES 12–13</span>
+                <span class="p1-rail-title">Estimation error</span>
+                <span class="p1-rail-eq">$\hat{\mu} = \mu + e \;\to\; D/M$</span>
+              </div>
+              <div class="p1-rail-node">
+                <span class="p1-rail-dot">4</span>
+                <span class="p1-rail-meta">SLIDE 14</span>
+                <span class="p1-rail-title">Plug in — $D$ cancels</span>
+                <span class="p1-rail-eq">$\mathbb{E}[L_{\text{MVO}}] = \tfrac{1}{2\gamma M}$</span>
+              </div>
+              <div class="p1-rail-node">
+                <span class="p1-rail-dot">5</span>
+                <span class="p1-rail-meta">SLIDE 15</span>
+                <span class="p1-rail-title">Compare losses → $M^*$</span>
+                <span class="p1-rail-eq">$\mathbb{E}[L_{\text{MVO}}] &lt; L_{\text{EW}}$</span>
+              </div>
+              <div class="p1-rail-node final">
+                <span class="p1-rail-dot">6</span>
+                <span class="p1-rail-meta">SLIDE 16</span>
+                <span class="p1-rail-title">Economic SNR + live lab</span>
+                <span class="p1-rail-eq">$M^* = D / \Delta_{\text{CE}}^2$</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="2">
+          <span class="p1-bridge-tag">NEXT</span>
+          <span><strong>Step 1</strong> — solve the same two-asset problem twice: as quadratic utility, then as a textbook Markowitz QP.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 6: STEP 1A — FORMULATION A (QUADRATIC UTILITY) ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-6" data-title="Step 1A: Quadratic Utility Maximization U(x)">
+      <header class="ed-topbar">
+        <span class="ed-section accent-cyan">STEP 1A · THEOREM 1 — FORMULATION A</span>
+        <span class="p1-pips" aria-label="Step 1 of 6"><b>STEP</b><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <h2 class="display-title">Formulation A — Maximise Mean-Variance Utility $U(x)$</h2>
+          <div class="p1-ledger">
+            <div class="p1-row" data-step="1">
+              <div class="p1-lbl"><span class="p1-num">01</span><span>Objective on the<br/>1-D simplex</span></div>
+              <div class="p1-math">$$\max_{x \in [0,1]} \; U(x) = \mu_B + x(\mu_A - \mu_B) - \frac{\gamma}{2}\Bigl[x^2\sigma_A^2 + (1-x)^2\sigma_B^2 + 2x(1-x)\sigma_{AB}\Bigr]$$</div>
+            </div>
+            <div class="p1-row" data-step="2">
+              <div class="p1-lbl"><span class="p1-num">02</span><span>First-order<br/>condition &amp; curvature</span></div>
+              <div class="p1-math">$$U'(x) = (\mu_A - \mu_B) - \gamma\bigl[xD - (\sigma_B^2 - \sigma_{AB})\bigr] = 0, \qquad U''(x) = -\gamma D &lt; 0$$</div>
+            </div>
+            <div class="p1-row p1-result" data-step="3">
+              <div class="p1-lbl"><span class="p1-num">03</span><span>Oracle weight<br/>$x^*_{\text{Utility}}(\gamma)$</span></div>
+              <div class="p1-math">
+                <div class="p1-forms">
+                  <div class="p1-form">
+                    <span class="p1-form-cap">GMV anchor + tilt</span>
+                    $$x^*_{\text{Utility}}(\gamma) = \underbrace{\frac{\sigma_B^2 - \sigma_{AB}}{D}}_{x_{\text{GMV}}} + \frac{1}{\gamma}\cdot\frac{\mu_A - \mu_B}{D}$$
+                  </div>
+                  <span class="p1-equiv">=</span>
+                  <div class="p1-form">
+                    <span class="p1-form-cap">Single-fraction form</span>
+                    $$\frac{\mu_A - \mu_B + \gamma(\sigma_B^2 - \sigma_{AB})}{\gamma D}$$
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="p1-aside" data-step="3">Constant curvature $U''(x) = -\gamma D &lt; 0$ guarantees a unique maximiser $\tilde{x}^*$; on the long-only simplex, $x^* = \Pi_{[0,1]}(\tilde{x}^*)$.</p>
+        </div>
+        <div class="p1-bridge" data-step="3">
+          <span class="p1-bridge-tag">NEXT</span>
+          <span>Does the <strong>textbook Markowitz QP with a Lagrangian</strong> land on the same weight? Formulation B.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 7: STEP 1B — FORMULATION B (MARKOWITZ QP + KKT) ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-7" data-title="Step 1B: Classical Markowitz QP &amp; KKT Lagrangian">
+      <header class="ed-topbar">
+        <span class="ed-section accent-yellow">STEP 1B · THEOREM 1 — FORMULATION B</span>
+        <span class="p1-pips" aria-label="Step 1 of 6"><b>STEP</b><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <h2 class="display-title">Formulation B — Classical Markowitz QP &amp; KKT</h2>
+          <div class="p1-ledger gold">
+            <div class="p1-row" data-step="1">
+              <div class="p1-lbl"><span class="p1-num">01</span><span>Primal QP<br/>target $\mu_{\text{target}}$</span></div>
+              <div class="p1-math">$$\min_{x \in \mathbb{R}} \; \frac{1}{2}\sigma_p^2(x) \qquad \text{s.t.} \qquad \mu_B + x(\mu_A - \mu_B) = \mu_{\text{target}}$$</div>
+            </div>
+            <div class="p1-row" data-step="2">
+              <div class="p1-lbl"><span class="p1-num">02</span><span>Lagrangian<br/>multiplier $\lambda$</span></div>
+              <div class="p1-math">$$\mathcal{L}(x, \lambda) = \frac{1}{2}\Bigl[x^2\sigma_A^2 + (1-x)^2\sigma_B^2 + 2x(1-x)\sigma_{AB}\Bigr] - \lambda\bigl[\mu_B + x(\mu_A - \mu_B) - \mu_{\text{target}}\bigr]$$</div>
+            </div>
+            <div class="p1-row" data-step="3">
+              <div class="p1-lbl"><span class="p1-num">03</span><span>KKT stationarity<br/>$\partial\mathcal{L}/\partial x = 0$</span></div>
+              <div class="p1-math">$$\bigl[xD - (\sigma_B^2 - \sigma_{AB})\bigr] - \lambda(\mu_A - \mu_B) = 0, \qquad \frac{\partial^2\mathcal{L}}{\partial x^2} = D &gt; 0$$</div>
+            </div>
+            <div class="p1-row p1-result gold" data-step="4">
+              <div class="p1-lbl"><span class="p1-num">04</span><span>KKT optimum<br/>$x^*_{\text{MVO}}(\lambda)$</span></div>
+              <div class="p1-math">$$x^*_{\text{MVO}}(\lambda) = \underbrace{\frac{\sigma_B^2 - \sigma_{AB}}{D}}_{x_{\text{GMV}}} + \lambda\cdot\frac{\mu_A - \mu_B}{D}$$</div>
+            </div>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="4">
+          <span class="p1-bridge-tag">NEXT</span>
+          <span>Put $x^*_{\text{Utility}}(\gamma)$ and $x^*_{\text{MVO}}(\lambda)$ side by side — they are <strong>the same function</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 8: STEP 1C — EXACT EQUIVALENCE & WHY U(x) ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-8" data-title="Step 1C: Exact Equivalence (λ = 1/γ) &amp; Why Use U(x)">
+      <header class="ed-topbar">
+        <span class="ed-section accent-green">STEP 1C · THEOREM 1 — EQUIVALENCE &amp; RATIONALE</span>
+        <span class="p1-pips" aria-label="Step 1 of 6"><b>STEP</b><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <h2 class="display-title">One Frontier, Two Dials: $\lambda = 1/\gamma$</h2>
+          <div class="p1-compare" data-step="1">
+            <div class="p1-plate">
+              <span class="p1-plate-k">FORMULATION A · SLIDE 8</span>
+              <span class="p1-plate-t">Utility maximisation</span>
+              <div class="p1-math">$$x^*_{\text{Utility}}(\gamma) = x_{\text{GMV}} + {\color{#74B0D8}\frac{1}{\gamma}}\cdot\frac{\mu_A - \mu_B}{D}$$</div>
+            </div>
+            <span class="p1-eqsign">≡</span>
+            <div class="p1-plate gold">
+              <span class="p1-plate-k">FORMULATION B · SLIDE 9</span>
+              <span class="p1-plate-t">Markowitz KKT</span>
+              <div class="p1-math">$$x^*_{\text{MVO}}(\lambda) = x_{\text{GMV}} + {\color{#E5BE67}\lambda}\cdot\frac{\mu_A - \mu_B}{D}$$</div>
+            </div>
+          </div>
+
+          <div class="p1-verdict" data-step="2">
+            <span class="p1-verdict-k">THEOREM 1<b>Q.E.D.</b></span>
+            <div class="p1-verdict-eq">$$x^*_{\text{Utility}}(\gamma) \equiv x^*_{\text{MVO}}(\lambda) \iff \lambda = \frac{1}{\gamma}$$</div>
+            <span class="p1-verdict-note">$\lambda &gt; 0$ on the efficient (upper) branch, $\mu_{\text{target}} &gt; \mu_{\text{GMV}}$</span>
+          </div>
+
+          <div class="p1-reasons" data-step="3">
+            <div class="p1-reason">
+              <span class="p1-reason-n">i</span>
+              <div>
+                <h3>Always feasible under $\hat{\mu}$</h3>
+                <p>A fixed $\mu_{\text{target}}$ can become unreachable once $\hat{\mu}$ moves; a fixed $\gamma &gt; 0$ always returns a portfolio.</p>
+              </div>
+            </div>
+            <div class="p1-reason">
+              <span class="p1-reason-n">ii</span>
+              <div>
+                <h3>Constant curvature</h3>
+                <p>$U''(x) = -\gamma D$ never changes, so the loss expansion is exact — zero Taylor remainder.</p>
+              </div>
+            </div>
+            <div class="p1-reason">
+              <span class="p1-reason-n">iii</span>
+              <div>
+                <h3>Standard CEQ yardstick</h3>
+                <p>$U(x)$ is exactly the certainty-equivalent metric of DeMiguel et&nbsp;al. (2009).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="3">
+          <span class="p1-bridge-tag">NEXT · STEP 2</span>
+          <span>With $U(x)$ and $x^*$ fixed, derive the <strong>utility loss of any weight $x$</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 9: STEP 2 — GENERAL LOSS (LEMMA 1) & EW PIVOT ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-9" data-title="Step 2: General Utility-Loss Formula &amp; EW Pivot (Lemma 1)">
+      <header class="ed-topbar">
+        <span class="ed-section accent-green">STEP 2 · LEMMA 1 — GENERAL UTILITY LOSS</span>
+        <span class="p1-pips" aria-label="Step 2 of 6"><b>STEP</b><i class="done">1</i><i class="on">2</i><i>3</i><i>4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <h2 class="display-title">Every Missed Weight Costs a Square</h2>
+          <div class="p1-split">
+            <div class="p1-ledger stack">
+              <div class="p1-row" data-step="1">
+                <div class="p1-lbl"><span class="p1-num">01</span><span>At the interior optimum $x^*$</span></div>
+                <div class="p1-math">$$U'(x^*) = 0, \qquad U''(x) \equiv -\gamma D, \qquad U^{(k)} \equiv 0 \;\; (k \ge 3)$$</div>
+              </div>
+              <div class="p1-row" data-step="2">
+                <div class="p1-lbl"><span class="p1-num">02</span><span>Exact Taylor expansion — zero remainder</span></div>
+                <div class="p1-math">$$U(x) = U(x^*) + \underbrace{U'(x^*)}_{=\,0}(x - x^*) + \tfrac{1}{2}\underbrace{U''(x^*)}_{=\,-\gamma D}(x - x^*)^2$$</div>
+              </div>
+              <div class="p1-row p1-result" data-step="3">
+                <div class="p1-lbl"><span class="p1-num">03</span><span>Lemma 1 · general loss, any $x$</span></div>
+                <div class="p1-math">$$L(x) := U(x^*) - U(x) = \frac{\gamma D}{2}\,(x - x^*)^2$$</div>
+              </div>
+            </div>
+
+            <figure class="p1-figure" data-step="3">
+              <span class="p1-kicker gold">THE PARABOLA OF PAIN</span>
+              <svg class="p1-svg" viewBox="0 0 400 250" role="img" aria-label="Concave utility parabola: loss is the vertical drop from the peak U(x*) to U(x)">
+                <line x1="34" y1="218" x2="388" y2="218" class="ax"/>
+                <line x1="34" y1="18" x2="34" y2="218" class="ax"/>
+                <text x="380" y="238" class="t-axis">x</text>
+                <text x="40" y="22" class="t-axis">U(x)</text>
+                <path d="M 62 208 Q 200 -108 338 208" class="curve"/>
+                <line x1="200" y1="50" x2="200" y2="218" class="guide-g"/>
+                <line x1="200" y1="50" x2="362" y2="50" class="guide"/>
+                <line x1="290" y1="113" x2="362" y2="113" class="guide"/>
+                <line x1="290" y1="113" x2="290" y2="218" class="guide-r"/>
+                <path d="M 350 50 L 358 50 M 354 50 L 354 113 M 350 113 L 358 113" class="brace-r"/>
+                <text x="362" y="87" class="t-loss">L(x)</text>
+                <line x1="200" y1="200" x2="290" y2="200" class="brace-y"/>
+                <path d="M 200 195 L 200 205 M 290 195 L 290 205" class="brace-y"/>
+                <text x="245" y="191" text-anchor="middle" class="t-dev">|x − x*|</text>
+                <circle cx="200" cy="50" r="5.5" class="dot-g"/>
+                <circle cx="290" cy="113" r="5.5" class="dot-r"/>
+                <text x="200" y="36" text-anchor="middle" class="t-g">U(x*)</text>
+                <text x="200" y="238" text-anchor="middle" class="t-g it">x*</text>
+                <text x="290" y="238" text-anchor="middle" class="t-r it">x</text>
+              </svg>
+              <figcaption class="p1-figcap">Curvature $\gamma D$ prices every unit of squared deviation. At a corner $x^* \in \{0, 1\}$, $U'(x^*) \neq 0$ adds a linear boundary term.</figcaption>
+            </figure>
+          </div>
+
+          <div class="p1-pivot" data-step="4">
+            <div class="p1-pivot-cell ok">
+              <span class="k">EQUAL WEIGHT — ALREADY DONE</span>
+              $x_{\text{EW}} = 0.5$ is fixed $\;\Rightarrow\; L_{\text{EW}} = \frac{\gamma D}{2}(0.5 - x^*)^2$ is <strong>known immediately</strong>.
+            </div>
+            <span class="p1-pivot-vs">vs.</span>
+            <div class="p1-pivot-cell warn">
+              <span class="k">PLUG-IN MVO — HAS A PROBLEM</span>
+              The true $\mu$ is unknown, so MVO must estimate $\hat{\mu}$ from an <strong>estimation window of length $M$</strong>.
+            </div>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="4">
+          <span class="p1-bridge-tag">NEXT · STEP 3</span>
+          <span>Open MVO's window: <strong>sample mean = population mean + error</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 10: STEP 3A — THE M-DAY ESTIMATION WINDOW ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-10" data-title="Step 3A: Estimation Window M &amp; Sample Mean Decomposition">
+      <header class="ed-topbar">
+        <span class="ed-section accent-cyan">STEP 3A · MVO'S ESTIMATION WINDOW</span>
+        <span class="p1-pips" aria-label="Step 3 of 6"><b>STEP</b><i class="done">1</i><i class="done">2</i><i class="on">3</i><i>4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main airy">
+          <h2 class="display-title">MVO Has to Learn $\mu$ From $M$ Days of Data</h2>
+
+          <figure class="p1-window" data-step="1">
+            <svg class="p1-svg" viewBox="0 0 960 150" role="img" aria-label="M daily returns are averaged into the sample mean, which sets the weight invested at t = M + 1">
+              <path d="M 34 34 L 34 24 L 624 24 L 624 34" class="brace-c"/>
+              <text x="329" y="15" text-anchor="middle" class="t-c">ESTIMATION WINDOW · M OBSERVATIONS</text>
+              <line x1="28" y1="84" x2="632" y2="84" class="ax"/>
+              <g class="bars"><rect x="40" y="79" width="11" height="5" class="bar-up"/><rect x="61" y="67" width="11" height="17" class="bar-up"/><rect x="82" y="79" width="11" height="5" class="bar-up"/><rect x="103" y="84" width="11" height="5" class="bar-dn"/><rect x="124" y="84" width="11" height="14" class="bar-dn"/><rect x="145" y="79" width="11" height="5" class="bar-up"/><rect x="166" y="54" width="11" height="30" class="bar-up"/><rect x="187" y="69" width="11" height="15" class="bar-up"/><rect x="208" y="55" width="11" height="29" class="bar-up"/><rect x="229" y="73" width="11" height="11" class="bar-up"/><rect x="250" y="69" width="11" height="15" class="bar-up"/><rect x="271" y="74" width="11" height="10" class="bar-up"/><rect x="292" y="84" width="11" height="31" class="bar-dn"/><rect x="313" y="59" width="11" height="25" class="bar-up"/><rect x="334" y="67" width="11" height="17" class="bar-up"/><rect x="355" y="67" width="11" height="17" class="bar-up"/><rect x="376" y="84" width="11" height="31" class="bar-dn"/><rect x="397" y="84" width="11" height="32" class="bar-dn"/><rect x="418" y="84" width="11" height="14" class="bar-dn"/><rect x="439" y="84" width="11" height="4" class="bar-dn"/><rect x="460" y="71" width="11" height="13" class="bar-up"/><rect x="481" y="79" width="11" height="5" class="bar-up"/><rect x="502" y="67" width="11" height="17" class="bar-up"/><rect x="523" y="84" width="11" height="8" class="bar-dn"/><rect x="544" y="71" width="11" height="13" class="bar-up"/><rect x="565" y="69" width="11" height="15" class="bar-up"/><rect x="586" y="84" width="11" height="9" class="bar-dn"/><rect x="607" y="46" width="11" height="38" class="bar-up"/></g>
+              <line x1="34" y1="77" x2="624" y2="77" class="mean"/>
+              <text x="40" y="140" class="t-axis">t = 1</text>
+              <text x="329" y="140" text-anchor="middle" class="t-axis">R₁, R₂, …, R_M  i.i.d. (μ, Σ)</text>
+              <text x="620" y="140" text-anchor="end" class="t-axis">t = M</text>
+              <line x1="644" y1="84" x2="712" y2="84" class="arrow"/>
+              <path d="M 706 78 L 716 84 L 706 90" class="arrow-h"/>
+              <text x="678" y="72" text-anchor="middle" class="t-axis">average</text>
+              <circle cx="756" cy="84" r="34" class="node-g"/>
+              <text x="756" y="100" text-anchor="middle" class="t-node">μ</text>
+              <path d="M 746 70 L 756 63 L 766 70" class="hat"/>
+              <line x1="794" y1="84" x2="846" y2="84" class="arrow"/>
+              <path d="M 840 78 L 850 84 L 840 90" class="arrow-h"/>
+              <text x="820" y="72" text-anchor="middle" class="t-axis">optimise</text>
+              <circle cx="890" cy="84" r="34" class="node-y"/>
+              <text x="890" y="96" text-anchor="middle" class="t-node">x</text>
+              <path d="M 881 70 L 891 63 L 901 70" class="hat"/>
+              <text x="890" y="140" text-anchor="middle" class="t-y">t = M + 1 · invest</text>
+            </svg>
+          </figure>
+
+          <div class="p1-decomp" data-step="2">
+            $$\underbrace{\hat{\mu}\vphantom{\hat{\mu}}}_{\text{sample mean}} \;=\; \underbrace{{\color{#5EC2A6}\mu}\vphantom{\hat{\mu}}}_{\text{population mean}} \;+\; \underbrace{{\color{#E5807A}e}\vphantom{\hat{\mu}}}_{\text{estimation error}}$$
+            <p class="p1-decomp-def">$e := \hat{\mu} - \mu = \frac{1}{M}\sum_{t=1}^{M} X_t, \qquad X_t := R_t - \mu, \qquad \mathbb{E}[X_t] = 0, \quad \mathbb{E}[X_t X_t^\top] = \Sigma$</p>
+          </div>
+
+          <div class="p1-windows" data-step="3">
+            <div class="p1-wcase short">
+              <svg class="p1-svg" viewBox="0 0 300 66" aria-hidden="true">
+                <line x1="10" y1="58" x2="290" y2="58" class="ax"/>
+                <path d="M 10,57.6 L 20,57.3 L 30,56.9 L 40,56.1 L 50,55.0 L 60,53.5 L 70,51.5 L 80,49.0 L 90,46.1 L 100,42.9 L 110,39.6 L 120,36.6 L 130,34.2 L 140,32.6 L 150,32.0 L 160,32.6 L 170,34.2 L 180,36.6 L 190,39.6 L 200,42.9 L 210,46.1 L 220,49.0 L 230,51.5 L 240,53.5 L 250,55.0 L 260,56.1 L 270,56.9 L 280,57.3 L 290,57.6" class="bell-r"/>
+                <line x1="150" y1="4" x2="150" y2="58" class="guide-g"/>
+                <text x="156" y="14" class="t-g">μ</text>
+              </svg>
+              <div>
+                <span class="k">SHORT WINDOW · SMALL M</span>
+                <p>Few draws: $e$ swamps $\mu$, so $\hat{x}$ lands far from $x^*$.</p>
+              </div>
+            </div>
+            <div class="p1-wcase long">
+              <svg class="p1-svg" viewBox="0 0 300 66" aria-hidden="true">
+                <line x1="10" y1="58" x2="290" y2="58" class="ax"/>
+                <path d="M 10,58 L 90,58 L 100,57.8 L 105,57.4 L 110,56.6 L 115,54.7 L 120,51.2 L 125,45.5 L 130,37.4 L 135,27.7 L 140,18.0 L 145,10.7 L 150,8.0 L 155,10.7 L 160,18.0 L 165,27.7 L 170,37.4 L 175,45.5 L 180,51.2 L 185,54.7 L 190,56.6 L 195,57.4 L 200,57.8 L 210,58 L 290,58" class="bell-g"/>
+                <line x1="150" y1="4" x2="150" y2="58" class="guide-g"/>
+                <text x="156" y="14" class="t-g">μ</text>
+              </svg>
+              <div>
+                <span class="k">LONG WINDOW · LARGE M</span>
+                <p>Noise averages out: $e$ shrinks like $1/\sqrt{M}$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="3">
+          <span class="p1-bridge-tag">NEXT · STEP 3B</span>
+          <span>How big is $e$, exactly? Its <strong>mean, covariance and spread variance</strong> (Lemma 2).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 11: STEP 3B — LEMMA 2 (MOMENTS OF e) ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-11" data-title="Step 3B: Exact Moments of Estimation Error e (Lemma 2)">
+      <header class="ed-topbar">
+        <span class="ed-section accent-cyan">STEP 3B · LEMMA 2 — ERROR MOMENTS</span>
+        <span class="p1-pips" aria-label="Step 3 of 6"><b>STEP</b><i class="done">1</i><i class="done">2</i><i class="on">3</i><i>4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <div class="p1-head">
+            <h2 class="display-title">Lemma 2 — Three Exact Moments of $e$</h2>
+            <p class="p1-dek">With $X_t := R_t - \mu$ i.i.d. under (A2), $\mathbb{E}[X_t] = 0$, $\mathbb{E}[X_t X_t^\top] = \Sigma$, and $e = \frac{1}{M}\sum_{t=1}^{M} X_t$:</p>
+          </div>
+          <div class="p1-ledger">
+            <div class="p1-mrow" data-step="1">
+              <div class="p1-lbl"><span class="p1-num">i</span><span>Unbiased<br/>linearity of $\mathbb{E}$</span></div>
+              <div class="p1-math">$$\mathbb{E}[e] = \frac{1}{M}\sum_{t=1}^{M} \mathbb{E}[X_t]$$</div>
+              <div class="p1-mres">$$=\; 0$$</div>
+            </div>
+            <div class="p1-mrow" data-step="2">
+              <div class="p1-lbl"><span class="p1-num">ii</span><span>Covariance<br/>i.i.d. kills cross-terms</span></div>
+              <div class="p1-math">$$\mathbb{E}[ee^\top] = \frac{1}{M^2}\Biggl(\sum_{t=1}^{M} \mathbb{E}[X_t X_t^\top] + \underbrace{\sum_{t \neq s} \mathbb{E}[X_t]\,\mathbb{E}[X_s]^\top}_{=\,0}\Biggr)$$</div>
+              <div class="p1-mres">$$=\; \frac{\Sigma}{M}$$</div>
+            </div>
+            <div class="p1-mrow p1-result" data-step="3">
+              <div class="p1-lbl"><span class="p1-num">iii</span><span>Spread error<br/>$c = (1, -1)^\top$</span></div>
+              <div class="p1-math">$$\mathbb{E}\bigl[(e_A - e_B)^2\bigr] = c^\top\, \mathbb{E}[ee^\top]\, c = \frac{\sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}}{M}$$</div>
+              <div class="p1-mres">$$=\; \frac{D}{M}$$</div>
+            </div>
+          </div>
+          <p class="p1-aside" data-step="3">Spread noise scales with $D$ and decays as $1/M$ — the only error moment Step 4 needs.</p>
+        </div>
+        <div class="p1-bridge" data-step="3">
+          <span class="p1-bridge-tag">NEXT · STEP 4</span>
+          <span>Plug $\hat{\mu} = \mu + e$ and $D/M$ back into <strong>Lemma 1's loss $L(x)$</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 12: STEP 4 — THEOREM 2 (EXPECTED MVO LOSS) ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-12" data-title="Step 4: Plug Error Into Loss Formula — Theorem 2">
+      <header class="ed-topbar">
+        <span class="ed-section accent-yellow">STEP 4 · THEOREM 2 — MVO EXPECTED LOSS</span>
+        <span class="p1-pips" aria-label="Step 4 of 6"><b>STEP</b><i class="done">1</i><i class="done">2</i><i class="done">3</i><i class="on">4</i><i>5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <h2 class="display-title">Plug the Error Into $L(x)$ — and $D$ Cancels</h2>
+          <div class="p1-ledger">
+            <div class="p1-row" data-step="1">
+              <div class="p1-lbl"><span class="p1-num">01</span><span>Plug-in weight<br/>Slide 8, $\hat{\mu} = \mu + e$</span></div>
+              <div class="p1-math">$$\hat{x} = \frac{(\mu_A + e_A) - (\mu_B + e_B) + \gamma(\sigma_B^2 - \sigma_{AB})}{\gamma D} = x^* + \frac{e_A - e_B}{\gamma D}$$</div>
+            </div>
+            <div class="p1-row" data-step="2">
+              <div class="p1-lbl"><span class="p1-num">02</span><span>Realised loss<br/>Lemma 1 at $x = \hat{x}$</span></div>
+              <div class="p1-math">$$L_{\text{MVO}} = \frac{\gamma D}{2}(\hat{x} - x^*)^2 = \frac{\gamma D}{2}\cdot\frac{(e_A - e_B)^2}{\gamma^2 D^2} = \frac{(e_A - e_B)^2}{2\gamma D}$$</div>
+            </div>
+            <div class="p1-row" data-step="3">
+              <div class="p1-lbl"><span class="p1-num">03</span><span>Take expectation<br/>Lemma 2 (iii)</span></div>
+              <div class="p1-math p1-inline">
+                $$\mathbb{E}[L_{\text{MVO}}] = \frac{\mathbb{E}[(e_A - e_B)^2]}{2\gamma D} = \frac{{\color{#E5807A}\cancel{D}}\,/\,M}{2\gamma\,{\color{#E5807A}\cancel{D}}}$$
+                <span class="p1-note">noise scale $D$ meets optimiser damping $D$</span>
+              </div>
+            </div>
+          </div>
+          <div class="p1-hero" data-step="4">
+            <span class="p1-hero-k">THEOREM 2<b>Q.E.D.</b></span>
+            <div class="p1-hero-eq">$$\mathbb{E}[L_{\text{MVO}}] = \frac{1}{2\gamma M}$$</div>
+            <p class="p1-hero-note">Independent of <strong>both</strong> $\mu$ and $D$. Only sample size and risk aversion set MVO's expected cost of estimation.</p>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="4">
+          <span class="p1-bridge-tag">NEXT · STEP 5</span>
+          <span>Both losses are now known: fixed $L_{\text{EW}}$ vs. shrinking $\mathbb{E}[L_{\text{MVO}}]$. <strong>Where do they cross?</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 13: STEP 5 — THEOREM 3 (THRESHOLD M*) ==================== -->
+    <section class="slide theme-blackboard p1" id="slide-13" data-title="Step 5: Compare Losses to Find Threshold M* (Theorem 3)">
+      <header class="ed-topbar">
+        <span class="ed-section accent-green">STEP 5 · THEOREM 3 — MVO vs. EW</span>
+        <span class="p1-pips" aria-label="Step 5 of 6"><b>STEP</b><i class="done">1</i><i class="done">2</i><i class="done">3</i><i class="done">4</i><i class="on">5</i><i>6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <h2 class="display-title">Where the Curves Cross: Threshold $M^*$</h2>
+          <div class="p1-split t3">
+            <div class="p1-ledger stack">
+              <div class="p1-row" data-step="1">
+                <div class="p1-lbl"><span class="p1-num">01</span><span>Both contenders · Slides 11 &amp; 14</span></div>
+                <div class="p1-math">$$L_{\text{EW}} = \frac{\gamma D}{2}(x^* - 0.5)^2, \qquad \mathbb{E}[L_{\text{MVO}}] = \frac{1}{2\gamma M}$$</div>
+              </div>
+              <div class="p1-row" data-step="2">
+                <div class="p1-lbl"><span class="p1-num">02</span><span>MVO wins when $\mathbb{E}[L_{\text{MVO}}] &lt; L_{\text{EW}}$</span></div>
+                <div class="p1-math">$$\frac{1}{2\gamma M} &lt; \frac{\gamma D}{2}(x^* - 0.5)^2 \iff 1 &lt; \gamma^2 D\,(x^* - 0.5)^2\, M$$</div>
+              </div>
+              <div class="p1-row p1-result" data-step="3">
+                <div class="p1-lbl"><span class="p1-num">03</span><span>Theorem 3 · necessary &amp; sufficient</span></div>
+                <div class="p1-math">$$\mathbb{E}[U(\hat{x})] &gt; U(0.5) \iff M &gt; M^* := \frac{1}{\gamma^2 D\,(x^* - 0.5)^2}$$</div>
+              </div>
+            </div>
+
+            <figure class="p1-figure" data-step="2">
+              <span class="p1-kicker">LOSS vs. WINDOW LENGTH</span>
+              <svg class="p1-svg" viewBox="0 0 440 250" role="img" aria-label="Flat equal-weight loss crosses the falling MVO expected loss at M star">
+                <rect x="50" y="26" width="150" height="194" class="zone-r"/>
+                <rect x="200" y="26" width="220" height="194" class="zone-g"/>
+                <line x1="50" y1="220" x2="424" y2="220" class="ax"/>
+                <line x1="50" y1="22" x2="50" y2="220" class="ax"/>
+                <text x="56" y="20" class="t-axis">loss</text>
+                <text x="424" y="240" text-anchor="end" class="t-axis">M</text>
+                <line x1="50" y1="140" x2="420" y2="140" class="line-y"/>
+                <text x="416" y="132" text-anchor="end" class="t-y">L_EW (fixed)</text>
+                <polyline points="118,43.5 124,57.8 130,70.0 136,80.5 142,89.6 148,97.6 154,104.6 160,110.9 166,116.6 172,121.6 178,126.2 184,130.4 190,134.3 196,137.8 202,141.1 208,144.1 214,146.8 220,149.4 226,151.8 232,154.1 238,156.2 244,158.1 250,160.0 256,161.7 262,163.4 268,165.0 274,166.4 280,167.8 286,169.2 292,170.4 298,171.6 304,172.8 310,173.8 316,174.9 322,175.9 328,176.8 334,177.7 340,178.6 346,179.5 352,180.3 358,181.0 364,181.8 370,182.5 376,183.2 382,183.9 388,184.5 394,185.1 400,185.7 406,186.3 412,186.9 418,187.4" class="line-c"/>
+                <text x="142" y="56" class="t-c">E[L_MVO] = 1/2γM</text>
+                <line x1="200" y1="140" x2="200" y2="220" class="guide-w"/>
+                <circle cx="200" cy="140" r="5" class="dot-w"/>
+                <text x="200" y="240" text-anchor="middle" class="t-w it">M*</text>
+                <text x="125" y="208" text-anchor="middle" class="t-r">EW WINS</text>
+                <text x="310" y="208" text-anchor="middle" class="t-g">MVO WINS</text>
+              </svg>
+              <div class="p1-chi" data-step="3">
+                <div><span class="p1-chi-n">31.7%</span><span class="p1-chi-l">P(MVO loses) at $M = M^*$</span></div>
+                <div><span class="p1-chi-n">15.7%</span><span class="p1-chi-l">P(MVO loses) at $M = 2M^*$</span></div>
+                <p class="p1-chi-f">Finite-sample risk: $L_{\text{MVO}} \sim \frac{1}{2\gamma M}\chi_1^2 \Rightarrow \mathbb{P}(\text{lose}) = \mathbb{P}(\chi_1^2 &gt; M/M^*)$ under normality.</p>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="3">
+          <span class="p1-bridge-tag">NEXT · STEP 6</span>
+          <span>Eliminate $(x^* - 0.5)^2$ to reveal the clean economic formula <strong>$M^* = D / \Delta_{\text{CE}}^2$</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART I · SLIDE 14: STEP 6 — COROLLARY 1 (M* = D / Δ_CE²) + LIVE LAB ==================== -->
+    <section class="slide theme-newsprint p1" id="slide-14-lab" data-title="Step 6: Simplify to M* = D/Δ_CE² &amp; Live Lab (Corollary 1)">
+      <header class="ed-topbar">
+        <span class="ed-section accent-green">STEP 6 · COROLLARY 1 — ECONOMIC SNR</span>
+        <span class="p1-pips" aria-label="Step 6 of 6"><b>STEP</b><i class="done">1</i><i class="done">2</i><i class="done">3</i><i class="done">4</i><i class="done">5</i><i class="on">6</i></span>
+      </header>
+      <div class="slide-body">
+        <div class="p1-main">
+          <h2 class="display-title">The Whole Proof in One Ratio: $M^* = D / \Delta_{\text{CE}}^2$</h2>
+          <div class="p1-lab">
+            <div class="p1-ledger stack">
+              <div class="p1-row" data-step="1">
+                <div class="p1-lbl"><span class="p1-num">01</span><span>Define the standalone CEQ spread</span></div>
+                <div class="p1-math">$$\Delta_{\text{CE}} := U(1) - U(0) = \mu_A - \mu_B + \frac{\gamma}{2}(\sigma_B^2 - \sigma_A^2)$$</div>
+              </div>
+              <div class="p1-row" data-step="2">
+                <div class="p1-lbl"><span class="p1-num">02</span><span>Distance from equal weight (Slide 8)</span></div>
+                <div class="p1-math">$$x^* - \frac{1}{2} = \frac{\mu_A - \mu_B + \gamma(\sigma_B^2 - \sigma_{AB}) - \frac{\gamma}{2}D}{\gamma D} = \frac{\Delta_{\text{CE}}}{\gamma D}$$</div>
+              </div>
+              <div class="p1-row p1-result" data-step="3">
+                <div class="p1-lbl"><span class="p1-num">03</span><span>Substitute into Theorem 3 · Q.E.D.</span></div>
+                <div class="p1-math">$$M^* = \frac{1}{\gamma^2 D\,(\Delta_{\text{CE}} / \gamma D)^2} = \frac{D}{\Delta_{\text{CE}}^2}$$</div>
+              </div>
+            </div>
+
+            <div class="sim-terminal" data-step="3">
+              <div>
+                <span class="mono-label accent-lime">⚡ LIVE LAB · M* = D / Δ_CE²</span>
+                <p class="p1-sim-dek">Annualised $|\Delta_{\text{CE}}|$ and $\sqrt{D}$; $M^*$ converted at 252 trading days per year.</p>
+              </div>
+              <div class="sim-row">
+                <div class="sim-row-head"><span>CEQ spread $|\Delta_{\text{CE}}|$</span><span class="sim-val" id="valDelta">12.0% / yr</span></div>
+                <input type="range" id="simDelta" min="0.02" max="0.35" step="0.005" value="0.12" aria-label="CEQ spread" />
+              </div>
+              <div class="sim-row">
+                <div class="sim-row-head"><span>Spread volatility $\sqrt{D}$</span><span class="sim-val" id="valVol">42% / yr</span></div>
+                <input type="range" id="simVol" min="0.10" max="0.70" step="0.01" value="0.42" aria-label="Spread volatility" />
+              </div>
+              <div class="sim-row">
+                <div class="sim-row-head"><span>Your window $M$</span><span class="sim-val" id="valM">250d (1.0 yrs)</span></div>
+                <input type="range" id="simM" min="60" max="3500" step="10" value="250" aria-label="Estimation window" />
+              </div>
+              <div class="sim-readout">
+                <div>
+                  <span class="mono-label p1-sim-k">THRESHOLD M*</span>
+                  <div class="sim-mstar" id="simMStar">3,087d</div>
+                  <div class="p1-sim-yrs" id="simYears">≈ 12.25 years needed</div>
+                </div>
+                <span class="sim-verdict lose" id="simVerdict">50/50 EW WINS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p1-bridge" data-step="3">
+          <span class="p1-bridge-tag">NEXT · PART II</span>
+          <span>Theory complete. <strong>Does $M^* = D / \Delta_{\text{CE}}^2$ survive live VN30 data?</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: PART II — CONSOLIDATED EXPERIMENTAL SETUP & REMARKS 1–3 (NEWSPRINT) ==================== -->
+    <section class="slide theme-newsprint" id="slide-14-setup" data-title="Part II: Experimental Setup & Remarks 1–3">
+      <header class="ed-topbar">
+        <span class="ed-section">PART II · EMPIRICAL VALIDATION ON LIVE VN30 DATA</span>
+        <span class="ed-page-tag">ALL SETUP PARAMETERS IN ONE SLIDE</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="margin-bottom:14px;">Experimental Setup &amp; Bridge from Theory (Remarks 1–3)</h2>
+        <div class="setup-grid-4">
+          <div class="setup-block" data-step="1">
+            <span class="mono-label accent-green">01 · DATA PROVENANCE</span>
+            <h3>3-Source Reconciled HOSE</h3>
+            <p>Split- &amp; cash-dividend-adjusted daily closes from <strong>VNDirect</strong>, cross-validated via majority voting vs. <strong>DNSE</strong> &amp; <strong>SSI</strong> (zero HOSE $\pm 7\%$ band violations).</p>
+          </div>
+          <div class="setup-block" data-step="1">
+            <span class="mono-label accent-green">02 · COMMON OOS CALENDAR</span>
+            <h3>Zero Horizon Mismatch</h3>
+            <p>Full proxy: <code>2016–2026</code> (<strong>2,719d</strong> $\approx 10.9$y). Fixing $M_{\max} = 1,260$d ensures every $M$ &amp; EW share OOS <code>2021-02-01 → 2026-11-27</code> (<strong>1,450d</strong>, <strong>70 mo</strong>).</p>
+          </div>
+          <div class="setup-block" data-step="2">
+            <span class="mono-label accent-green">03 · TRADING PROTOCOL</span>
+            <h3>Strict Point-in-Time MVO</h3>
+            <p>Monthly rebalance (last trading day), buy-and-hold intra-month drift, <strong>0 bps</strong> cost, long-only $x \in [0, 1]$, risk aversion $\gamma = 5.0$, rolling $(\hat{\mu}, \hat{\Sigma})$ from trailing $M$ days.</p>
+          </div>
+          <div class="setup-block" data-step="2">
+            <span class="mono-label accent-green">04 · METRICS &amp; INFERENCE</span>
+            <h3>Utility, Vol &amp; Bootstrap</h3>
+            <p>CAGR, Ann. Vol, Realized Utility $U = (\bar{r}_p - \frac{\gamma}{2}s_p^2)\times 252$, Clip %, plus <strong>Paired Circular Block Bootstrap</strong> ($b = 20$d, $B = 5,000$, seed 42).</p>
+          </div>
+        </div>
+        <div class="arena-banner" style="grid-template-columns: repeat(3, 1fr); gap:22px; padding:16px 24px;" data-step="3">
+          <div>
+            <span class="mono-label accent-coral">REMARK 1 · EXPECTED VS. REALIZED</span>
+            <p style="font-size:0.82rem; color:#CBD5E1; margin-top:4px; line-height:1.4;">Theorem 3 compares <em>expected</em> utility. A single 5.8y path retains wide $\Delta U$ CIs (Merton's mean-blur).</p>
+          </div>
+          <div>
+            <span class="mono-label accent-yellow">REMARK 2 · LONG-ONLY CLIPPING</span>
+            <p style="font-size:0.82rem; color:#CBD5E1; margin-top:4px; line-height:1.4;">Projecting $\hat{x}$ onto $[0, 1]$ truncates extreme estimation errors, altering realized loss vs. $1/(2\gamma M)$.</p>
+          </div>
+          <div>
+            <span class="mono-label accent-lime">REMARK 3 · REGIME SHIFTS &amp; $\hat{\Sigma}$</span>
+            <p style="font-size:0.82rem; color:#CBD5E1; margin-top:4px; line-height:1.4;">Estimating $\hat{\Sigma}$ or hitting structural breaks adds <strong>regime-lag bias</strong> beyond i.i.d. $M^*$.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: CASE 1 (FPT–PVD) STEP 1 — THRESHOLD & STATIONARITY (PURE WHITE) ==================== -->
+    <section class="slide theme-white" id="slide-fpt-audit" data-title="Case 1 (FPT–PVD) Step 1: Stationarity Audit">
+      <header class="ed-topbar">
+        <span class="ed-section accent-green">EMPIRICAL CASE 1 · FPT — PVD (THEORY-ALIGNED)</span>
+        <span class="ed-page-tag">STEP 1 · THRESHOLD &amp; STATIONARITY AUDIT</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="margin-bottom:12px;">Step 1: Compute $M^* = 344$d &amp; Verify Quasi-Stationarity</h2>
+        <div class="audit-layout">
+          <div class="chart-stage" data-step="1">
+            <img src="assets/figures/fig4_fpt_pvd_stationarity_en.png" alt="FPT-PVD Stationarity Check" />
+            <div class="chart-caption">Fig 4: (A) Expanding means $\hat{\mu}_t$ never leave the i.i.d. 95% band and never swap rank; (B) rolling 3-year $\hat{\sigma}_t, \hat{\rho}_t$ stay tightly bounded.</div>
+          </div>
+          <div class="audit-score" data-step="2">
+            <div class="audit-thresh">
+              <div><span class="mono-label">CLOSED-FORM THRESHOLD</span><div class="audit-thresh-num">344d</div></div>
+              <p>$\approx 1.37$ yrs · $x^* = 0.897$<br>FPT $\mu{=}19.9\%,\sigma{=}26.7\%$<br>PVD $\mu{=}14.2\%,\sigma{=}44.2\%$ · $\rho{=}0.34$</p>
+            </div>
+            <div class="audit-card">
+              <div class="audit-card-head"><span>A2 · MEAN $\hat{\mu}_t$ &amp; SE BAND</span><span class="audit-pass">PASS ✓</span></div>
+              <div class="audit-row"><span>Drift (SD of $\hat{\mu}_t$)</span><b>3.0% FPT · 3.1% PVD</b></div>
+              <div class="audit-row"><span>Days outside 95% band ($\pm1.96$ SE)</span><b>0% (both)</b></div>
+              <div class="audit-row"><span>Tight $\pm 1$ SE band</span><b>PVD 100% inside</b></div>
+              <div class="audit-row"><span>Rank reversals</span><b>0 · $\hat{\mu}_{\text{FPT}} &gt; \hat{\mu}_{\text{PVD}}$ always</b></div>
+            </div>
+            <div class="audit-card">
+              <div class="audit-card-head"><span>A3 · COVARIANCE $\hat{\Sigma}_t$ (3Y)</span><span class="audit-pass">PASS ✓</span></div>
+              <div class="audit-row"><span>FPT volatility</span><b>26.7% ± 1.4%</b></div>
+              <div class="audit-row"><span>PVD volatility</span><b>44.2% ± 5.5%</b></div>
+              <div class="audit-row"><span>Correlation $\hat{\rho}$</span><b>0.34 ± 0.05</b></div>
+            </div>
+            <p class="audit-foot">$\implies$ inputs stay put, so $x^*$ stays interior and $M^*$ is a valid yardstick.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: CASE 1 (FPT–PVD) STEP 2 — WINDOW SWEEP BACKTEST (PURE WHITE) ==================== -->
+    <section class="slide theme-white" id="slide-14" data-title="Case 1 (FPT–PVD) Step 2: Backtest & Phase Transition">
+      <header class="ed-topbar">
+        <span class="ed-section accent-green">EMPIRICAL CASE 1 · FPT — PVD (THEORY-ALIGNED)</span>
+        <span class="ed-page-tag">STEP 2 · WINDOW SWEEP &amp; PHASE TRANSITION</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="margin-bottom:10px;">Step 2: Clean Phase Transition Right at $M^* = 344$ Days</h2>
+        <div class="data-layout-side" style="grid-template-columns: 1.25fr 0.95fr; gap:24px;">
+          <div class="chart-stage" data-step="1">
+            <img src="assets/figures/fig1_fpt_pvd_utility_vol_en.png" alt="FPT-PVD Utility and Volatility Phase Transition" style="max-height:47vh;" />
+            <div class="chart-caption">Fig 1: (A) MVO beats EW across <strong>all 5/5 consecutive windows</strong> for $M \ge M^* = 344$d; (B) Ann. Volatility drops below EW cleanly across $M^*$.</div>
+          </div>
+          <div class="ed-table-wrap-compact" data-step="2">
+            <span class="mono-label" style="display:block; margin-bottom:6px;">COMMON OOS BACKTEST (2021–2026 · 1,450D)</span>
+            <table class="ed-table">
+              <thead>
+                <tr><th>Window $M$</th><th>$M/M^*$</th><th>CAGR</th><th>Vol</th><th>Util $U$</th><th>$\Delta U$</th><th>Clip</th></tr>
+              </thead>
+              <tbody>
+                <tr class="row-bench"><td>EW (50/50)</td><td>—</td><td>15.18%</td><td>29.93%</td><td>-3.77%</td><td>0.00%</td><td>0%</td></tr>
+                <tr><td>MVO 63d</td><td>0.18x</td><td>18.78%</td><td>35.11%</td><td>-7.44%</td><td class="val-neg">-3.67%</td><td>62.9%</td></tr>
+                <tr><td>MVO 172d</td><td>0.50x</td><td>13.92%</td><td>31.56%</td><td>-6.88%</td><td class="val-neg">-3.11%</td><td>44.3%</td></tr>
+                <tr><td>MVO 258d</td><td>0.75x</td><td>18.96%</td><td>30.78%</td><td>-1.59%</td><td class="val-pos">+2.18%</td><td>37.1%</td></tr>
+                <tr class="row-highlight"><td>MVO 344d (M*)</td><td>1.00x</td><td>21.16%</td><td>30.00%</td><td>+1.20%</td><td class="val-pos">+4.97%</td><td>32.9%</td></tr>
+                <tr><td>MVO 516d</td><td>1.50x</td><td>14.16%</td><td>27.97%</td><td>-2.41%</td><td class="val-pos">+1.36%</td><td>37.1%</td></tr>
+                <tr><td>MVO 688d</td><td>2.00x</td><td>13.30%</td><td>27.52%</td><td>-2.66%</td><td class="val-pos">+1.11%</td><td>38.6%</td></tr>
+                <tr><td>MVO 1032d</td><td>3.00x</td><td>14.10%</td><td>27.38%</td><td>-1.81%</td><td class="val-pos">+1.96%</td><td>28.6%</td></tr>
+                <tr><td>MVO 1260d</td><td>3.66x</td><td>14.56%</td><td>27.49%</td><td>-1.53%</td><td class="val-pos">+2.23%</td><td>45.7%</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.82rem; color:#475569; margin-top:8px; line-height:1.4;">Below $M^*$: noisy $\hat{\mu}$ pushes boundary clipping to <strong>44–63%</strong> and inflates Vol to 35.1%. Above $M^*$: MVO stabilizes and beats EW on <strong>5/5 windows</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOTSTRAP MECHANISM & VISUAL DIAGRAM (PURE WHITE) ==================== -->
+    <section class="slide theme-white" id="slide-boot-mech" data-title="Methodology: Paired Circular Block Bootstrap">
+      <header class="ed-topbar">
+        <span class="ed-section accent-green">STATISTICAL INFERENCE · METHODOLOGY BEFORE STEP 3</span>
+        <span class="ed-page-tag">PAIRED CIRCULAR BLOCK BOOTSTRAP (POLITIS &amp; ROMANO, 1992)</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="margin-bottom:10px;">How Paired Circular Block Bootstrap Works</h2>
+        <div class="boot-grid" style="grid-template-columns: 1.32fr 0.68fr; gap:24px; align-items:center;">
+          <div class="chart-stage" style="padding:16px 18px;" data-step="1">
+            <svg viewBox="0 0 720 238" width="100%" aria-label="Paired Circular Block Bootstrap Mechanism Diagram">
+              <defs>
+                <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                </marker>
+                <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#236B5E"/>
+                </marker>
+              </defs>
+              <text x="16" y="20" fill="#1E242B" font-family="JetBrains Mono" font-size="11" font-weight="800">1. ORIGINAL PAIRED OOS SERIES (T = 1,450 TRADING DAYS) — WRAPPED CIRCULARLY (t + 1 mod T)</text>
+              <text x="16" y="48" fill="#236B5E" font-family="JetBrains Mono" font-size="11" font-weight="700">r_MVO</text>
+              <rect x="72" y="33" width="580" height="22" rx="4" fill="#ECE8DF" stroke="#CBD5E1"/>
+              <rect x="112" y="33" width="68" height="22" rx="3" fill="#236B5E" opacity="0.88"/>
+              <text x="146" y="48" fill="#FAF9F6" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B1 (20d)</text>
+              <rect x="330" y="33" width="68" height="22" rx="3" fill="#C27D23" opacity="0.9"/>
+              <text x="364" y="48" fill="#FAF9F6" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B2 (20d)</text>
+              <rect x="610" y="33" width="42" height="22" rx="3" fill="#B93B36" opacity="0.88"/>
+              <rect x="72" y="33" width="26" height="22" rx="3" fill="#B93B36" opacity="0.88"/>
+              <text x="631" y="48" fill="#FAF9F6" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle">B3</text>
+              <text x="16" y="80" fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700">r_EW</text>
+              <rect x="72" y="65" width="580" height="22" rx="4" fill="#ECE8DF" stroke="#CBD5E1"/>
+              <rect x="112" y="65" width="68" height="22" rx="3" fill="#236B5E" opacity="0.55"/>
+              <text x="146" y="80" fill="#1E242B" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B1 (20d)</text>
+              <rect x="330" y="65" width="68" height="22" rx="3" fill="#C27D23" opacity="0.55"/>
+              <text x="364" y="80" fill="#1E242B" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B2 (20d)</text>
+              <rect x="610" y="65" width="42" height="22" rx="3" fill="#B93B36" opacity="0.55"/>
+              <rect x="72" y="65" width="26" height="22" rx="3" fill="#B93B36" opacity="0.55"/>
+              <text x="631" y="80" fill="#1E242B" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle">B3</text>
+              <path d="M 652 58 C 692 58, 692 104, 360 104 C 45 104, 45 58, 70 58" fill="none" stroke="#B93B36" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-slate)"/>
+              <text x="360" y="118" fill="#B93B36" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">Circular wrap-around: boundary days receive equal sampling probability</text>
+              <line x1="360" y1="126" x2="360" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+              <text x="16" y="166" fill="#1E242B" font-family="JetBrains Mono" font-size="11" font-weight="800">2. SAMPLE SAME START INDICES (i1, ..., i73) FOR BOTH SERIES &amp; STITCH PSEUDO-SERIES (b = 20d)</text>
+              <text x="16" y="192" fill="#236B5E" font-family="JetBrains Mono" font-size="11" font-weight="700">MVO*</text>
+              <rect x="72" y="177" width="110" height="22" rx="3" fill="#C27D23" opacity="0.9"/>
+              <text x="127" y="192" fill="#FAF9F6" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B2 (20d)</text>
+              <rect x="186" y="177" width="110" height="22" rx="3" fill="#236B5E" opacity="0.88"/>
+              <text x="241" y="192" fill="#FAF9F6" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B1 (20d)</text>
+              <rect x="300" y="177" width="110" height="22" rx="3" fill="#B93B36" opacity="0.88"/>
+              <text x="355" y="192" fill="#FAF9F6" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B3 (wrap)</text>
+              <rect x="414" y="177" width="110" height="22" rx="3" fill="#236B5E" opacity="0.88"/>
+              <text x="469" y="192" fill="#FAF9F6" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B1 (repeat)</text>
+              <text x="556" y="192" fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700">... (73 blocks = 1,450d)</text>
+              <text x="16" y="220" fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700">EW*</text>
+              <rect x="72" y="205" width="110" height="22" rx="3" fill="#C27D23" opacity="0.55"/>
+              <text x="127" y="220" fill="#1E242B" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B2 (20d)</text>
+              <rect x="186" y="205" width="110" height="22" rx="3" fill="#236B5E" opacity="0.55"/>
+              <text x="241" y="220" fill="#1E242B" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B1 (20d)</text>
+              <rect x="300" y="205" width="110" height="22" rx="3" fill="#B93B36" opacity="0.55"/>
+              <text x="355" y="220" fill="#1E242B" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B3 (wrap)</text>
+              <rect x="414" y="205" width="110" height="22" rx="3" fill="#236B5E" opacity="0.55"/>
+              <text x="469" y="220" fill="#1E242B" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle">B1 (repeat)</text>
+              <text x="556" y="220" fill="#236B5E" font-family="JetBrains Mono" font-size="10" font-weight="800">SAME DATES PAIRED</text>
+            </svg>
+            <div style="margin-top:10px; background:#F7F5F0; border:1.6px solid #236B5E; border-radius:6px; padding:12px 16px; text-align:left;">
+              <div style="font-family:var(--font-mono); font-size:0.74rem; font-weight:800; color:#236B5E; letter-spacing:0.03em; margin-bottom:6px;">3. REPEAT $B = 5{,}000$ TIMES (SEED $= 42$) $\longrightarrow$ EMPIRICAL DISTRIBUTION OF $\Delta_b = \text{Metric}(\text{MVO}_b^*) - \text{Metric}(\text{EW}_b^*)$</div>
+              <div style="font-size:0.84rem; color:#1E242B; line-height:1.55;">
+                <div><strong>• 95% Percentile CI:</strong> $\bigl[q_{2.5\%},\; q_{97.5\%}\bigr]$ of $\{\Delta_1, \dots, \Delta_{5000}\}$ for $\Delta U$, $\Delta\text{CAGR}$, and $\Delta\text{Vol}$.</div>
+                <div><strong>• Two-Sided $p$-Value:</strong> $p = 2\cdot\min\bigl(\mathbb{P}^*(\Delta_b \le 0),\; \mathbb{P}^*(\Delta_b \ge 0)\bigr)$ testing $H_0\!:\; \text{Metric}(\text{MVO}) = \text{Metric}(\text{EW})$.</div>
+              </div>
+            </div>
+          </div>
+          <div class="boot-insight-stack">
+            <div class="boot-card" data-step="2">
+              <h4 class="accent-green">WHY BLOCKS ($b = 20$D)?</h4>
+              <p>Standard i.i.d. day-by-day bootstrap destroys <strong>volatility clustering</strong> and serial autocorrelation. Drawing contiguous 1-month blocks ($b=20$d) preserves local dependence.</p>
+            </div>
+            <div class="boot-card" style="border-left-color:var(--ink-dark);" data-step="2">
+              <h4>WHY PAIRED SAMPLING?</h4>
+              <p>Both MVO and EW are drawn on the <strong>exact same trading dates</strong>. Common VN30 market shocks cancel out in $\Delta_b$, dramatically sharpening statistical power.</p>
+            </div>
+            <div class="boot-card warn" data-step="3">
+              <h4 style="color:var(--acid-yellow);">WHY CIRCULAR?</h4>
+              <p>Wrapping day $T$ back to day $1$ eliminates edge under-weighting so every trading day has equal inclusion probability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CASE 1 (FPT–PVD) STEP 3 — DEDICATED BLOCK BOOTSTRAP RESULTS (PURE WHITE) ==================== -->
+    <section class="slide theme-white" id="slide-15" data-title="Case 1 (FPT–PVD) Step 3: Paired Block Bootstrap Results">
+      <header class="ed-topbar">
+        <span class="ed-section accent-green">EMPIRICAL CASE 1 · STATISTICAL INFERENCE (FPT — PVD)</span>
+        <span class="ed-page-tag">STEP 3 · PAIRED CIRCULAR BLOCK BOOTSTRAP (b = 20d, B = 5,000)</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="margin-bottom:12px;">Step 3: Bootstrap — Risk Reverses ($p &lt; 0.01$), Mean Blurs</h2>
+        <div class="boot-grid">
+          <div data-step="1">
+            <span class="mono-label" style="display:block; margin-bottom:6px;">$H_0: \text{Metric}(\text{MVO}) = \text{Metric}(\text{EW})$ · $T = 1,450$D · BLOCK $b = 20$D · $B = 5,000$</span>
+            <table class="ed-table">
+              <thead>
+                <tr><th>Window $M$</th><th>$M/M^*$</th><th>$\Delta U$ (%)</th><th>95% CI ($\Delta U$)</th><th>$p(\Delta U)$</th><th>$\Delta$Vol (%)</th><th>$p(\Delta\text{Vol})$</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>63d</td><td>0.18x</td><td class="val-neg">-3.67</td><td>$[-18.55,\; +11.49]$</td><td>0.643 (ns)</td><td class="val-neg">+5.18</td><td class="val-neg">0.000***</td></tr>
+                <tr><td>86d</td><td>0.25x</td><td class="val-pos">+1.77</td><td>$[-11.99,\; +16.00]$</td><td>0.806 (ns)</td><td class="val-neg">+3.92</td><td class="val-neg">0.001***</td></tr>
+                <tr class="row-highlight"><td>344d (≈ M*)</td><td>1.00x</td><td class="val-pos">+4.97</td><td>$[-9.32,\; +19.01]$</td><td>0.479 (ns)</td><td>+0.07</td><td>0.948 (ns)</td></tr>
+                <tr><td>516d</td><td>1.50x</td><td class="val-pos">+1.36</td><td>$[-12.97,\; +15.79]$</td><td>0.851 (ns)</td><td class="val-pos">-1.96</td><td class="val-pos">0.008***</td></tr>
+                <tr><td>1032d</td><td>3.00x</td><td class="val-pos">+1.96</td><td>$[-15.04,\; +19.31]$</td><td>0.820 (ns)</td><td class="val-pos">-2.55</td><td class="val-pos">0.001***</td></tr>
+                <tr><td>1260d</td><td>3.66x</td><td class="val-pos">+2.23</td><td>$[-15.12,\; +19.78]$</td><td>0.803 (ns)</td><td class="val-pos">-2.44</td><td class="val-pos">0.002***</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.82rem; color:#475569; margin-top:10px; line-height:1.45;"><strong>Why Paired Circular Block Bootstrap?</strong> Preserves 20-day volatility clustering &amp; autocorrelation while pairing MVO and EW on identical resampled trading dates (eliminating market-level common noise).</p>
+          </div>
+          <div class="boot-insight-stack">
+            <div class="boot-card" data-step="2">
+              <h4 class="accent-green">1. VOLATILITY REVERSAL ($p &lt; 0.01^{***}$)</h4>
+              <p>Highly significant sign flip right across $M^*$: MVO inflates risk by <strong>$+5.18\%^{***}$</strong> below $M^*$, matches EW exactly at $M^*$ ($+0.07\%, p=0.948$), and cuts risk by <strong>$-2.55\%^{***}$</strong> above $M^*$.</p>
+            </div>
+            <div class="boot-card warn" data-step="3">
+              <h4 style="color:#B45309;">2. UTILITY MEAN-BLUR ($p &gt; 0.45$, NS)</h4>
+              <p>Point estimates match theory on 5/5 windows above $M^*$, but 95% CIs span $\pm 14\%$ over 5.8 years — empirically confirming <strong>Merton (1980)</strong> &amp; <strong>Remark 1</strong> (expected vs. single-path realized utility).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: CASE 2 (BVH–VIC) STEP 1 — COUNTEREXAMPLE BACKTEST (OBSIDIAN + RED) ==================== -->
+    <section class="slide theme-obsidian" id="slide-16" data-title="Case 2 (BVH–VIC) Step 1: Counterexample Backtest">
+      <header class="ed-topbar">
+        <span class="ed-section accent-coral">EMPIRICAL CASE 2 · COUNTEREXAMPLE (BVH — VIC)</span>
+        <span class="ed-page-tag">STEP 1 · THRESHOLD ($M^* = 647$D) &amp; INVERTED CURVE</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="margin-bottom:10px;">Plot Twist: Extending $M &gt; M^*$ <span class="accent-coral">Fails</span> to Converge</h2>
+        <div class="data-layout-side" style="grid-template-columns: 1.22fr 0.98fr; gap:24px;">
+          <div data-step="1">
+            <div class="crash-chart-box">
+              <img src="assets/figures/fig2_bvh_vic_counterexample_en.png" alt="BVH-VIC Counterexample" style="max-height:46vh;" />
+            </div>
+            <div class="chart-caption" style="color:#94A3B8; border-top-color:rgba(255,255,255,0.16);">Fig 2: (A) Above $M^* = 647$d, MVO utility collapses to $-2.58\%$ ($\Delta U = -7.08\%$ vs. EW); (B) 1-year return spread $R_{\text{VIC}} - R_{\text{BVH}}$ suffers a violent structural reversal.</div>
+          </div>
+          <div class="ed-table-wrap-compact" data-step="2">
+            <span class="mono-label accent-coral" style="display:block; margin-bottom:6px;">BVH–VIC PROXY: $x^*=0.203,\; M^*=647$D (2.57 YRS)</span>
+            <table class="ed-table">
+              <thead>
+                <tr><th>Window $M$</th><th>$M/M^*$</th><th>CAGR</th><th>Vol</th><th>Util $U$</th><th>$\Delta U$</th><th>Clip</th></tr>
+              </thead>
+              <tbody>
+                <tr class="row-bench"><td>EW (50/50)</td><td>—</td><td>21.78%</td><td>27.57%</td><td>+4.50%</td><td>0.00%</td><td>0%</td></tr>
+                <tr><td>MVO 63d</td><td>0.10x</td><td>6.90%</td><td>35.39%</td><td>-18.40%</td><td class="val-neg">-22.90%</td><td>65.7%</td></tr>
+                <tr><td>MVO 162d</td><td>0.25x</td><td>26.08%</td><td>34.74%</td><td>-0.98%</td><td class="val-neg">-5.48%</td><td>40.0%</td></tr>
+                <tr class="row-highlight"><td>MVO 324d</td><td>0.50x</td><td>33.42%</td><td>34.53%</td><td>+4.98%</td><td class="val-pos">+0.48%</td><td>27.1%</td></tr>
+                <tr><td>MVO 486d</td><td>0.75x</td><td>26.82%</td><td>33.27%</td><td>+1.61%</td><td class="val-neg">-2.89%</td><td>25.7%</td></tr>
+                <tr class="row-danger"><td>MVO 647d (M*)</td><td>1.00x</td><td>19.71%</td><td>31.51%</td><td>-1.88%</td><td class="val-neg">-6.38%</td><td>11.4%</td></tr>
+                <tr><td>MVO 971d</td><td>1.50x</td><td>15.84%</td><td>29.33%</td><td>-2.52%</td><td class="val-neg">-7.02%</td><td>8.6%</td></tr>
+                <tr class="row-danger"><td>MVO 1260d</td><td>1.95x</td><td>15.48%</td><td>29.12%</td><td>-2.58%</td><td class="val-neg">-7.08%</td><td>2.9%</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.82rem; color:#CBD5E1; margin-top:8px; line-height:1.45;"><strong>Inverted Pattern:</strong> Unlike stationary theory, the shorter window ($M=324$d, $0.5\times M^*$) leads in point CAGR (<strong>33.4%</strong>), while $M=1260$d drops to <strong>15.5%</strong> ($\Delta U = -7.08\%$). <em>Next: which assumptions actually failed?</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CASE 2 (BVH–VIC) STEP 2 — DISCOVERY OF NON-STATIONARITY & CONSTRAINT AUDIT (OBSIDIAN) ==================== -->
+    <section class="slide theme-obsidian" id="slide-bvh-audit" data-title="Case 2 (BVH–VIC) Step 2: Discovery of Non-Stationarity">
+      <header class="ed-topbar">
+        <span class="ed-section accent-coral">EMPIRICAL CASE 2 · DISCOVERY DIAGNOSTICS (BVH — VIC)</span>
+        <span class="ed-page-tag">STEP 2 · WHY DID $M &gt; M^*$ FAIL? (A2 + A3 STRUCTURAL BREAK)</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="margin-bottom:8px;">Discovery: Inspecting $(\hat{\mu}_t, \hat{\Sigma}_t)$ Reveals <span class="accent-coral">Severe A2 + A3 Breaks</span></h2>
+        <div class="vs-layout">
+          <div class="vs-top">
+            <div data-step="1">
+              <div class="crash-chart-box vs-chart">
+                <img src="assets/figures/fig5_bvh_vic_stationarity_en.png" alt="BVH-VIC Expanding Mean and Rolling Covariance Non-Stationarity Discovery" />
+              </div>
+              <div class="chart-caption vs-caption">Fig 5 (mirror of Fig 4): VIC's expanding mean leaves the i.i.d. 95% band; VIC vol rises and correlation drifts across regimes.</div>
+            </div>
+            <div class="vs-side">
+              <div class="lag-card vs-mini" style="border-left-color:var(--chalk-yellow);" data-step="3">
+                <h4 style="color:var(--chalk-yellow);">A3 ABLATION (NOT A1)</h4>
+                <p>Clipping at 1,260d only <strong>2.9%</strong>. Fixed-$\Sigma$ $-2.74\%$ vs. rolling-$\hat{\Sigma}$ $-7.08\%$ $\implies$ <strong>$-4.34\%$</strong> pure $\hat{\Sigma}$-lag.</p>
+              </div>
+              <div class="lag-card vs-mini" style="border-left-color:var(--acid-lime);" data-step="3">
+                <h4 class="accent-lime">BOOTSTRAP HONESTY</h4>
+                <p>Risk fails at 1,260d: <strong>$\Delta\text{Vol}=+1.55\%,\ p=0.007^{***}$</strong>. Utility loss $-7.08\%$ is n.s. ($p=0.185$).</p>
+              </div>
+            </div>
+          </div>
+          <table class="vs-table" data-step="2">
+            <thead>
+              <tr><th>Dimension</th><th class="vs-ok">Example · FPT–PVD (Fig 4)</th><th class="vs-bad">Counterexample · BVH–VIC (Fig 5)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Expanding mean $\hat{\mu}_t$</td><td>Stable: SD only <b>3.0% / 3.1%</b></td><td>VIC collapses <b>34.9% → 9.1%</b> (−25.8 pp), SD 8.2%</td></tr>
+              <tr><td>Mean ranking</td><td><b>0 reversals</b> (FPT &gt; PVD every day)</td><td>VIC lead shrinks ~20 pp → <b>0.5 pp</b>; regime returns flip <b>+26% → −24% → +143%</b> · Welch $t=-3.26,\ p=0.0012$</td></tr>
+              <tr><td>i.i.d. SE band test</td><td><b>0%</b> of days outside 95% band (PVD inside even $\pm1$ SE)</td><td>VIC outside the wider <b>95% ($\pm1.96$ SE)</b> band on <b>9.3%</b> of days</td></tr>
+              <tr><td>3Y volatility $\hat{\sigma}_t$</td><td>Flat: <b>26.7 ± 1.4%</b> · <b>44.2 ± 5.5%</b></td><td>VIC surges <b>27.8% → 42.6%</b> · Levene $F=98.6,\ p&lt;10^{-21}$</td></tr>
+              <tr><td>3Y correlation $\hat{\rho}_t$</td><td>Flat: <b>0.34 ± 0.05</b></td><td>Slides <b>0.42 → 0.11</b> (4× swing) · Box's $M=220.3$</td></tr>
+              <tr class="vs-verdict"><td>Verdict</td><td class="vs-ok">A2 ✓ · A3 ✓ → MVO wins for $M \ge M^*$</td><td class="vs-bad">A2 ✗ · A3 ✗ → MVO loses even at $M &gt; M^*$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CASE 2 (BVH–VIC) STEP 3 — ROOT CAUSE: DOUBLE REGIME-LAG (OBSIDIAN) ==================== -->
+    <section class="slide theme-obsidian" id="slide-17" data-title="Case 2 (BVH–VIC) Step 3: Double Regime-Lag Analysis">
+      <header class="ed-topbar">
+        <span class="ed-section accent-coral">EMPIRICAL CASE 2 · MECHANISM IN ACTION (BVH — VIC)</span>
+        <span class="ed-page-tag">STEP 3 · DOUBLE REGIME-LAG (A2 + A3 COMPOUNDING)</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="margin-bottom:10px;">Root Cause: How 1,260-Day MVO Suffers <span class="accent-coral">Double Regime-Lag</span></h2>
+        <div class="data-layout-side" style="grid-template-columns: 1.25fr 0.95fr; gap:24px;">
+          <div data-step="1">
+            <div class="crash-chart-box">
+              <img src="assets/figures/fig3_bvh_vic_regime_lag_en.png" alt="BVH-VIC Double Regime-Lag Weights and Cumulative Wealth" style="max-height:47vh;" />
+            </div>
+            <div class="chart-caption" style="color:#94A3B8; border-top-color:rgba(255,255,255,0.16);">Fig 3: (A) Allocated weight $w_{\text{VIC}}$ shows 1,260d lagging both the crash and the rebound; (B) Ending wealth: <strong>5.25×</strong> (324d) vs. <strong>3.11×</strong> (EW) vs. <strong>2.29×</strong> (1,260d).</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
+            <div class="phase-pair">
+              <div class="phase-box" data-step="2">
+                <h4>PHASE 1 · 2022–24 CRASH</h4>
+                <p>VIC plunges <strong>$-58\%$</strong>, yet $M=1260$d stays anchored to pre-2022 gains — holding <strong>55–97% VIC</strong> all the way down (trough <strong>$0.60\times$</strong> vs. $0.79\times$ for 324d).</p>
+              </div>
+              <div class="phase-box" style="border-top-color:var(--chalk-yellow);" data-step="3">
+                <h4 style="color:var(--chalk-yellow);">PHASE 2 · 2025–26 REBOUND</h4>
+                <p>VIC explodes <strong>$12\times$</strong>, yet old crash data traps $M=1260$d at <strong>47–69% VIC</strong> while fast $M=324$d pivots instantly to <strong>100% VIC</strong> (ending <strong>$5.25\times$</strong>).</p>
+              </div>
+            </div>
+            <div class="patrick-box" data-step="3">
+              <img src="assets/memes/patrick_lag.png" alt="Patrick Long-Window MVO Regime-Lag Meme" />
+              <div class="patrick-caption">LONG-WINDOW MVO FIGHTING YESTERDAY'S WAR (VIOLATION OF i.i.d. ASSUMPTION A2)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 25: TAKEAWAYS, LIMITATIONS & FUTURE DISCUSSION (WARM CREAM) ==================== -->
+    <section class="slide theme-yellow" id="slide-18" data-title="Takeaways, Limitations &amp; Future Discussion">
+      <header class="ed-topbar">
+        <span class="ed-section">CONCLUSION · DISTRIBUTION-CENTERED SYNTHESIS</span>
+        <span class="ed-page-tag">TAKEAWAYS · LIMITATIONS · FUTURE DISCUSSION</span>
+      </header>
+      <div class="slide-body">
+        <h2 class="display-title" style="font-size:clamp(1.9rem, 3.1vw, 2.7rem); margin-bottom:14px;">It Always Comes Down to the Return Distribution</h2>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:14px;">
+          <div class="squeeze-col" style="padding:15px 18px;" data-step="1">
+            <span class="mono-label" style="color:#236B5E;">TAKEAWAY 1 · STATIONARY REGIME</span>
+            <h3 style="margin:6px 0 8px;">Variance Shrinks as $O(1/M)$</h3>
+            <p style="font-size:0.84rem; line-height:1.48;">When the return distribution $(\mu, \Sigma)$ stays stable, estimation loss decays as $\frac{1}{2\gamma M}$ ($\chi_1^2$), making $M^* = D/\Delta_{\text{CE}}^2$ an exact <strong>lower bound</strong> (FPT–PVD: 5/5 wins for $M \ge M^*$).</p>
+          </div>
+          <div class="squeeze-col" style="padding:15px 18px;" data-step="2">
+            <span class="mono-label" style="color:#B93B36;">TAKEAWAY 2 · DISTRIBUTION SHIFT</span>
+            <h3 style="margin:6px 0 8px;">Long Windows Lock In Bias</h3>
+            <p style="font-size:0.84rem; line-height:1.48;">Once $(\mu_t, \Sigma_t)$ shifts across regimes (BVH–VIC: Levene $F=98.6, p&lt;10^{-21}$), the $O(1/M)$ guarantee breaks — expanding $M$ averages stale regimes and amplifies regime-lag loss.</p>
+          </div>
+          <div class="squeeze-col" style="padding:15px 18px;" data-step="2">
+            <span class="mono-label" style="color:#1E242B;">TAKEAWAY 3 · WINDOW-SIZE SQUEEZE</span>
+            <h3 style="margin:6px 0 8px;">No Universal Optimal $M$</h3>
+            <p style="font-size:0.84rem; line-height:1.48;">MVO is squeezed from both sides: <strong>small $M$</strong> suffers finite-sample variance, while <strong>large $M$</strong> suffers distribution-shift bias. Audit distribution stability before trusting $M^*$.</p>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; align-items:stretch;" data-step="3">
+          <div style="background:rgba(30,36,43,0.06); border:1.5px solid rgba(30,36,43,0.25); border-left:4px solid #B93B36; border-radius:6px; padding:14px 18px; font-size:0.84rem; line-height:1.48; color:#1E293B;">
+            <span class="mono-label" style="color:#B93B36; display:block; margin-bottom:4px;">LIMITATIONS</span>
+            <strong>1. Ex-post diagnostic:</strong> Computing $M^*$ requires full-process oracle $(\mu, \Sigma)$ — not directly tradable ex-ante.<br/>
+            <strong>2. Stylized assumptions:</strong> Stationary i.i.d. returns, known $\Sigma$, $N=2$ risky assets, and $0$ bps transaction costs.
+          </div>
+          <div class="manifesto-rule" style="margin-top:0; padding:14px 18px; text-align:left; font-size:0.84rem; line-height:1.48;">
+            <span class="mono-label" style="color:var(--acid-lime); display:block; margin-bottom:4px;">FUTURE DISCUSSION · DISTRIBUTION-AWARE MVO</span>
+            <strong>1. Adaptive distributions:</strong> Online changepoint detection, HMM regime-switching, and exponentially weighted windows.<br/>
+            <strong>2. Realistic scaling:</strong> Extending the lower bound to $N &gt; 2$ with $\hat{\Sigma}$ shrinkage and <strong>15–30 bps</strong> turnover costs.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 26: THANK YOU & Q&A (OBSIDIAN) ==================== -->
+    <section class="slide theme-obsidian" id="slide-qa" data-title="Thank You &amp; Q&amp;A">
+      <header class="ed-topbar">
+        <span class="ed-section accent-lime">QUANTITATIVE FINANCE · VN30 RESEARCH (2016–2026)</span>
+        <span class="ed-page-tag">END OF PRESENTATION</span>
+      </header>
+      <div class="slide-body" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:20px;">
+        <div class="cover-issue" data-step="1">THANK YOU FOR LISTENING</div>
+        <h1 class="cover-headline" style="font-size:clamp(3.2rem, 6.2vw, 5.4rem); margin:0;">Questions &amp; <em>Discussion</em></h1>
+        <p class="cover-sub" style="max-width:680px; margin:0 auto; text-align:center;">When Does Mean-Variance Optimization Fail? — Closed-Form Threshold $M^* = D / \Delta_{\text{CE}}^2$ &amp; VN30 Empirical Stress Tests.</p>
+        <div class="cover-formula-bar" style="margin-top:8px; justify-content:center; gap:18px;" data-step="2">
+          <span class="mono-label accent-lime">RECAP</span>
+          <span style="font-size:0.95rem; color:#E2E8F0;">$M^*$ is a stationary lower bound — always verify the return distribution first.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Floating Chrome -->
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <footer class="deck-controls">
+    <div class="ctrl-group">
+      <span id="slideCounter">01 / 26</span>
+      <div class="step-dots" id="stepDots" title="Animation steps on this slide"></div>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" id="btnPrev">← Prev</button>
+      <button class="ctrl-btn primary" id="btnNext">Next Step →</button>
+      <button class="ctrl-btn hide-mobile" id="btnRevealAll" title="Show all steps (S)">Show All (S)</button>
+      <button class="ctrl-btn" id="btnOverview" title="Slide Grid (O)">Grid (O)</button>
+      <button class="ctrl-btn hide-mobile" id="btnFullscreen" title="Fullscreen (F)">⛶ (F)</button>
+    </div>
+  </footer>
+
+  <!-- Overview Modal -->
+  <div class="overview-overlay" id="overviewOverlay">
+    <div class="overview-header">
+      <h2 style="font-family:var(--font-display);">All 26 Slides — MVO vs. 50/50 Quant Deck v10</h2>
+      <button class="ctrl-btn primary" id="btnCloseOverview">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
