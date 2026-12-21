@@ -229,7 +229,7 @@
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.86rem; color:#E2E8F0; line-height:1.4;">
                 <div><strong>$M$</strong> — estimation window length (trading days)</div>
                 <div><strong>$\hat{\mu} = \frac{1}{M}\sum_{t=1}^M R_t$</strong> — sample mean over $M$</div>
-                <div><strong>$e := \hat{\mu} - \mu$</strong> — mean estimation error</div>
+                <div><strong>$e = (e_A, e_B)^\top := \hat{\mu} - \mu$</strong> — error vector in $\mathbb{R}^2$</div>
                 <div><strong>$\Delta_{\text{CE}}$</strong> — certainty-equivalent spread at $0.5$</div>
                 <div><strong>$M^* := D / \Delta_{\text{CE}}^2$</strong> — stationary break-even cutoff</div>
               </div>
@@ -584,7 +584,7 @@
 
           <div class="p1-decomp" data-step="2">
             $$\underbrace{\hat{\mu}\vphantom{\hat{\mu}}}_{\text{sample mean}} \;=\; \underbrace{{\color{#5EC2A6}\mu}\vphantom{\hat{\mu}}}_{\text{population mean}} \;+\; \underbrace{{\color{#E5807A}e}\vphantom{\hat{\mu}}}_{\text{estimation error}}$$
-            <p class="p1-decomp-def">$e := \hat{\mu} - \mu = \frac{1}{M}\sum_{t=1}^{M} X_t, \qquad X_t := R_t - \mu, \qquad \mathbb{E}[X_t] = 0, \quad \mathbb{E}[X_t X_t^\top] = \Sigma$</p>
+            <p class="p1-decomp-def">$e = (e_A, e_B)^\top := \hat{\mu} - \mu = \frac{1}{M}\sum_{t=1}^{M} X_t \in \mathbb{R}^2, \quad X_t := R_t - \mu \in \mathbb{R}^2, \quad \mathbb{E}[X_t] = \mathbf{0}, \; \mathbb{E}[X_t X_t^\top] = \Sigma$</p>
           </div>
 
           <div class="p1-windows" data-step="3">
@@ -631,13 +631,13 @@
         <div class="p1-main">
           <div class="p1-head">
             <h2 class="display-title">Lemma 2 — Three Exact Moments of $e$</h2>
-            <p class="p1-dek">With $X_t := R_t - \mu$ i.i.d. under (A2), $\mathbb{E}[X_t] = 0$, $\mathbb{E}[X_t X_t^\top] = \Sigma$, and $e = \frac{1}{M}\sum_{t=1}^{M} X_t$:</p>
+            <p class="p1-dek">With $X_t := R_t - \mu \in \mathbb{R}^2$ i.i.d. under (A2), $\mathbb{E}[X_t] = \mathbf{0}$, $\mathbb{E}[X_t X_t^\top] = \Sigma$, and $e = (e_A, e_B)^\top = \frac{1}{M}\sum_{t=1}^{M} X_t \in \mathbb{R}^2$:</p>
           </div>
           <div class="p1-ledger">
             <div class="p1-mrow" data-step="1">
               <div class="p1-lbl"><span class="p1-num">i</span><span>Unbiased<br/>linearity of $\mathbb{E}$</span></div>
               <div class="p1-math">$$\mathbb{E}[e] = \frac{1}{M}\sum_{t=1}^{M} \mathbb{E}[X_t]$$</div>
-              <div class="p1-mres">$$=\; 0$$</div>
+              <div class="p1-mres">$$=\; \mathbf{0}$$</div>
             </div>
             <div class="p1-mrow" data-step="2">
               <div class="p1-lbl"><span class="p1-num">ii</span><span>Covariance<br/>i.i.d. kills cross-terms</span></div>
