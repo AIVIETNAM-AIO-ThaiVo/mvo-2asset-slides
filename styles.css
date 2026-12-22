@@ -1924,6 +1924,41 @@ html, body {
   margin-top: clamp(6px, 1vh, 10px);
 }
 
+/* ---------- Slide 12 (Step 3A-bis): Vector anatomy of X_t and e ---------- */
+.p1-vec-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(16px, 2.2vw, 28px);
+  align-items: stretch;
+}
+
+.p1-vec-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--p1-faint);
+  border-top: 2px solid var(--p1-rule);
+  padding: clamp(12px, 1.6vh, 18px) clamp(14px, 1.6vw, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vh, 14px);
+  min-width: 0;
+}
+
+.p1-vec-card.geo { border-top-color: var(--emerald); }
+.p1-vec-card.alg { border-top-color: var(--chalk-cyan); }
+
+.p1-vec-eq {
+  font-size: clamp(0.86rem, 0.55rem + 0.9vh, 1.08rem);
+  padding: 6px 0;
+}
+
+.p1-vec-cap {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--p1-sub);
+}
+
+.p1-vec-cap strong { color: var(--p1-ink); font-weight: 600; }
+
 /* ---------- Part I SVG vocabulary ---------- */
 .p1-svg text { font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
 .p1-svg .it { font-family: var(--font-display); font-style: italic; font-size: 15px; font-weight: 800; }
