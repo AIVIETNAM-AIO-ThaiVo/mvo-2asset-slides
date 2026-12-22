@@ -1883,6 +1883,47 @@ html, body {
 .p1-bridge-tag::after { content: ' →'; }
 .theme-newsprint .p1-bridge-tag { color: var(--fed-green); }
 
+/* ---------- Inline new-notation strip (replaces standalone notation slide) ---------- */
+.p1-notebar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: clamp(6px, 1.1vh, 12px);
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--p1-faint);
+  border-left: 3px solid var(--chalk-cyan);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--p1-sub);
+}
+
+.p1-notebar-tag {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--chalk-cyan);
+  text-transform: uppercase;
+}
+
+.p1-notebar strong { color: var(--p1-ink); font-weight: 600; }
+.p1-notebar .katex { font-size: 0.96em; }
+
+.theme-newsprint .p1-notebar {
+  background: rgba(20, 24, 29, 0.04);
+  border-left-color: var(--fed-green);
+}
+
+.theme-newsprint .p1-notebar-tag { color: var(--fed-green); }
+
+.p1-notebar + .p1-bridge {
+  margin-top: clamp(6px, 1vh, 10px);
+}
+
 /* ---------- Part I SVG vocabulary ---------- */
 .p1-svg text { font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
 .p1-svg .it { font-family: var(--font-display); font-style: italic; font-size: 15px; font-weight: 800; }

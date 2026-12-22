@@ -191,59 +191,7 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6: NOTATION & CONVENTIONS (BLACKBOARD) ==================== -->
-    <section class="slide theme-blackboard p1" id="slide-notation" data-title="Part I: Notation &amp; Mathematical Conventions">
-      <header class="ed-topbar">
-        <span class="ed-section accent-yellow">PART I · METHOD — NOTATION &amp; CONVENTIONS</span>
-        <span class="p1-pips" aria-label="Notation"><b>GUIDE</b><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span>
-      </header>
-      <div class="slide-body">
-        <div class="p1-main">
-          <div class="p1-head">
-            <h2 class="display-title">Notation &amp; Mathematical Conventions</h2>
-            <p class="p1-dek">Quick reference for all symbols used across the two-asset derivation ($N = 2$) and VN30 empirical tests.</p>
-          </div>
-          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; align-items:stretch;">
-            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.14); border-top:3px solid var(--chalk-cyan); padding:14px 16px;" data-step="1">
-              <span class="p1-kicker" style="color:var(--chalk-cyan);">1. RETURN DISTRIBUTION</span>
-              <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.86rem; color:#E2E8F0; line-height:1.4;">
-                <div><strong>$R_t = (R_{A,t}, R_{B,t})^\top$</strong> — daily return vector</div>
-                <div><strong>$\mu = (\mu_A, \mu_B)^\top$</strong> — true expected returns</div>
-                <div><strong>$\Sigma = \begin{pmatrix}\sigma_A^2 &amp; \sigma_{AB}\\ \sigma_{AB} &amp; \sigma_B^2\end{pmatrix}$</strong> — true covariance</div>
-                <div><strong>$D := \sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}$</strong> — spread variance $\text{Var}(R_A - R_B)$</div>
-              </div>
-            </div>
-            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.14); border-top:3px solid var(--chalk-yellow); padding:14px 16px;" data-step="2">
-              <span class="p1-kicker gold">2. WEIGHTS &amp; UTILITY</span>
-              <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.86rem; color:#E2E8F0; line-height:1.4;">
-                <div><strong>$x \in [0,1]$</strong> — weight on Asset A ($1-x$ on B)</div>
-                <div><strong>$x^*$</strong> — oracle optimal weight (true $\mu, \Sigma$)</div>
-                <div><strong>$\hat{x}$</strong> — plug-in MVO weight (estimated $\hat{\mu}$)</div>
-                <div><strong>$x_{\text{EW}} = 0.5$</strong> — naive 50/50 benchmark</div>
-                <div><strong>$\gamma &gt; 0$</strong> — risk-aversion parameter</div>
-                <div><strong>$U(x),\; L(x) := U(x^*) - U(x)$</strong> — utility &amp; loss</div>
-              </div>
-            </div>
-            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.14); border-top:3px solid var(--p1-good); padding:14px 16px;" data-step="3">
-              <span class="p1-kicker" style="color:var(--p1-good);">3. ESTIMATION &amp; CUTOFF</span>
-              <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; font-size:0.86rem; color:#E2E8F0; line-height:1.4;">
-                <div><strong>$M$</strong> — estimation window length (trading days)</div>
-                <div><strong>$\hat{\mu} = \frac{1}{M}\sum_{t=1}^M R_t$</strong> — sample mean over $M$</div>
-                <div><strong>$e = (e_A, e_B)^\top := \hat{\mu} - \mu$</strong> — error vector in $\mathbb{R}^2$</div>
-                <div><strong>$\Delta_{\text{CE}}$</strong> — certainty-equivalent spread at $0.5$</div>
-                <div><strong>$M^* := D / \Delta_{\text{CE}}^2$</strong> — stationary break-even cutoff</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="p1-bridge" data-step="3">
-          <span class="p1-bridge-tag">NEXT</span>
-          <span>With notation fixed, we state the <strong>five standing assumptions (A1–A5)</strong> and the 6-step proof roadmap.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PART I · SLIDE 7: SETUP — ASSUMPTIONS A1–A5 & SIX-STEP ROADMAP ==================== -->
+    <!-- ==================== PART I · SLIDE 6: SETUP — ASSUMPTIONS A1–A5 & SIX-STEP ROADMAP ==================== -->
     <section class="slide theme-blackboard p1" id="slide-5" data-title="Part I Setup: Assumptions A1–A5 &amp; 6-Step Roadmap">
       <header class="ed-topbar">
         <span class="ed-section accent-yellow">PART I · THEORETICAL FOUNDATION (N = 2)</span>
@@ -292,42 +240,46 @@
             <div class="p1-rail">
               <div class="p1-rail-node">
                 <span class="p1-rail-dot">1</span>
-                <span class="p1-rail-meta">SLIDES 8–10</span>
+                <span class="p1-rail-meta">SLIDES 7–9</span>
                 <span class="p1-rail-title">Utility ≡ Markowitz</span>
                 <span class="p1-rail-eq">$x^*_{\text{Utility}} \equiv x^*_{\text{MVO}},\; \lambda = 1/\gamma$</span>
               </div>
               <div class="p1-rail-node">
                 <span class="p1-rail-dot">2</span>
-                <span class="p1-rail-meta">SLIDE 11</span>
+                <span class="p1-rail-meta">SLIDE 10</span>
                 <span class="p1-rail-title">General loss &amp; EW pivot</span>
                 <span class="p1-rail-eq">$L(x) = \tfrac{\gamma D}{2}(x - x^*)^2$</span>
               </div>
               <div class="p1-rail-node">
                 <span class="p1-rail-dot">3</span>
-                <span class="p1-rail-meta">SLIDES 12–13</span>
+                <span class="p1-rail-meta">SLIDES 11–12</span>
                 <span class="p1-rail-title">Estimation error</span>
                 <span class="p1-rail-eq">$\hat{\mu} = \mu + e \;\to\; D/M$</span>
               </div>
               <div class="p1-rail-node">
                 <span class="p1-rail-dot">4</span>
-                <span class="p1-rail-meta">SLIDE 14</span>
+                <span class="p1-rail-meta">SLIDE 13</span>
                 <span class="p1-rail-title">Plug in — $D$ cancels</span>
                 <span class="p1-rail-eq">$\mathbb{E}[L_{\text{MVO}}] = \tfrac{1}{2\gamma M}$</span>
               </div>
               <div class="p1-rail-node">
                 <span class="p1-rail-dot">5</span>
-                <span class="p1-rail-meta">SLIDE 15</span>
+                <span class="p1-rail-meta">SLIDE 14</span>
                 <span class="p1-rail-title">Compare losses → $M^*$</span>
                 <span class="p1-rail-eq">$\mathbb{E}[L_{\text{MVO}}] &lt; L_{\text{EW}}$</span>
               </div>
               <div class="p1-rail-node final">
                 <span class="p1-rail-dot">6</span>
-                <span class="p1-rail-meta">SLIDE 16</span>
+                <span class="p1-rail-meta">SLIDE 15</span>
                 <span class="p1-rail-title">Economic SNR + live lab</span>
                 <span class="p1-rail-eq">$M^* = D / \Delta_{\text{CE}}^2$</span>
               </div>
             </div>
           </div>
+        </div>
+        <div class="p1-notebar" data-step="1">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$R_t=(R_{A,t},R_{B,t})^\top$</strong> daily returns · <strong>$\mu=(\mu_A,\mu_B)^\top$</strong> true mean · <strong>$\Sigma=(\begin{smallmatrix}\sigma_A^2&amp;\sigma_{AB}\\\sigma_{AB}&amp;\sigma_B^2\end{smallmatrix})$</strong> cov · <strong>$U(x)$</strong> utility · <strong>$x^*$</strong> oracle, <strong>$\hat{x}$</strong> plug-in</span>
         </div>
         <div class="p1-bridge" data-step="2">
           <span class="p1-bridge-tag">NEXT</span>
@@ -373,6 +325,10 @@
           </div>
           <p class="p1-aside" data-step="3">Constant curvature $U''(x) = -\gamma D &lt; 0$ guarantees a unique maximiser $\tilde{x}^*$; on the long-only simplex, $x^* = \Pi_{[0,1]}(\tilde{x}^*)$.</p>
         </div>
+        <div class="p1-notebar" data-step="3">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$x_{\text{GMV}}$</strong> Global Min-Variance weight · <strong>$\tilde{x}^*$</strong> unconstrained optimum · <strong>$\Pi_{[0,1]}(\cdot)$</strong> projection onto $[0,1]$</span>
+        </div>
         <div class="p1-bridge" data-step="3">
           <span class="p1-bridge-tag">NEXT</span>
           <span>Does the <strong>textbook Markowitz QP with a Lagrangian</strong> land on the same weight? Formulation B.</span>
@@ -408,6 +364,10 @@
             </div>
           </div>
         </div>
+        <div class="p1-notebar" data-step="2">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$\sigma_p^2(x)$</strong> portfolio variance · <strong>$\mu_{\text{target}}$</strong> target return · <strong>$\mathcal{L}(x,\lambda)$</strong> Lagrangian · <strong>$\lambda$</strong> KKT multiplier</span>
+        </div>
         <div class="p1-bridge" data-step="4">
           <span class="p1-bridge-tag">NEXT</span>
           <span>Put $x^*_{\text{Utility}}(\gamma)$ and $x^*_{\text{MVO}}(\lambda)$ side by side — they are <strong>the same function</strong>.</span>
@@ -426,13 +386,13 @@
           <h2 class="display-title">One Frontier, Two Dials: $\lambda = 1/\gamma$</h2>
           <div class="p1-compare" data-step="1">
             <div class="p1-plate">
-              <span class="p1-plate-k">FORMULATION A · SLIDE 8</span>
+              <span class="p1-plate-k">FORMULATION A · SLIDE 7</span>
               <span class="p1-plate-t">Utility maximisation</span>
               <div class="p1-math">$$x^*_{\text{Utility}}(\gamma) = x_{\text{GMV}} + {\color{#74B0D8}\frac{1}{\gamma}}\cdot\frac{\mu_A - \mu_B}{D}$$</div>
             </div>
             <span class="p1-eqsign">≡</span>
             <div class="p1-plate gold">
-              <span class="p1-plate-k">FORMULATION B · SLIDE 9</span>
+              <span class="p1-plate-k">FORMULATION B · SLIDE 8</span>
               <span class="p1-plate-t">Markowitz KKT</span>
               <div class="p1-math">$$x^*_{\text{MVO}}(\lambda) = x_{\text{GMV}} + {\color{#E5BE67}\lambda}\cdot\frac{\mu_A - \mu_B}{D}$$</div>
             </div>
@@ -539,6 +499,10 @@
             </div>
           </div>
         </div>
+        <div class="p1-notebar" data-step="3">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$L(x):=U(x^*)-U(x)$</strong> utility loss · <strong>$x_{\text{EW}}=0.5$</strong> equal-weight benchmark · <strong>$L_{\text{EW}}:=L(0.5)$</strong> fixed EW loss</span>
+        </div>
         <div class="p1-bridge" data-step="4">
           <span class="p1-bridge-tag">NEXT · STEP 3</span>
           <span>Open MVO's window: <strong>sample mean = population mean + error</strong>.</span>
@@ -614,6 +578,10 @@
             </div>
           </div>
         </div>
+        <div class="p1-notebar" data-step="2">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$M$</strong> window length (days) · <strong>$e=(e_A,e_B)^\top\in\mathbb{R}^2$</strong> mean-error vector · <strong>$X_t:=R_t-\mu\in\mathbb{R}^2$</strong> centered shock · <strong>$\mathbf{0}=(0,0)^\top$</strong></span>
+        </div>
         <div class="p1-bridge" data-step="3">
           <span class="p1-bridge-tag">NEXT · STEP 3B</span>
           <span>How big is $e$, exactly? Its <strong>mean, covariance and spread variance</strong> (Lemma 2).</span>
@@ -652,6 +620,10 @@
           </div>
           <p class="p1-aside" data-step="3">Spread noise scales with $D$ and decays as $1/M$ — the only error moment Step 4 needs.</p>
         </div>
+        <div class="p1-notebar" data-step="3">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$c=(1,-1)^\top$</strong> spread contrast vector · <strong>$e_A-e_B=c^\top e$</strong> relative-mean estimation error</span>
+        </div>
         <div class="p1-bridge" data-step="3">
           <span class="p1-bridge-tag">NEXT · STEP 4</span>
           <span>Plug $\hat{\mu} = \mu + e$ and $D/M$ back into <strong>Lemma 1's loss $L(x)$</strong>.</span>
@@ -670,7 +642,7 @@
           <h2 class="display-title">Plug the Error Into $L(x)$ — and $D$ Cancels</h2>
           <div class="p1-ledger">
             <div class="p1-row" data-step="1">
-              <div class="p1-lbl"><span class="p1-num">01</span><span>Plug-in weight<br/>Slide 8, $\hat{\mu} = \mu + e$</span></div>
+              <div class="p1-lbl"><span class="p1-num">01</span><span>Plug-in weight<br/>Slide 7, $\hat{\mu} = \mu + e$</span></div>
               <div class="p1-math">$$\hat{x} = \frac{(\mu_A + e_A) - (\mu_B + e_B) + \gamma(\sigma_B^2 - \sigma_{AB})}{\gamma D} = x^* + \frac{e_A - e_B}{\gamma D}$$</div>
             </div>
             <div class="p1-row" data-step="2">
@@ -691,6 +663,10 @@
             <p class="p1-hero-note">Independent of <strong>both</strong> $\mu$ and $D$. Only sample size and risk aversion set MVO's expected cost of estimation.</p>
           </div>
         </div>
+        <div class="p1-notebar" data-step="2">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$L_{\text{MVO}}:=L(\hat{x})$</strong> realized plug-in MVO loss · <strong>$\mathbb{E}[L_{\text{MVO}}]$</strong> expected estimation cost</span>
+        </div>
         <div class="p1-bridge" data-step="4">
           <span class="p1-bridge-tag">NEXT · STEP 5</span>
           <span>Both losses are now known: fixed $L_{\text{EW}}$ vs. shrinking $\mathbb{E}[L_{\text{MVO}}]$. <strong>Where do they cross?</strong></span>
@@ -710,7 +686,7 @@
           <div class="p1-split t3">
             <div class="p1-ledger stack">
               <div class="p1-row" data-step="1">
-                <div class="p1-lbl"><span class="p1-num">01</span><span>Both contenders · Slides 11 &amp; 14</span></div>
+                <div class="p1-lbl"><span class="p1-num">01</span><span>Both contenders · Slides 10 &amp; 13</span></div>
                 <div class="p1-math">$$L_{\text{EW}} = \frac{\gamma D}{2}(x^* - 0.5)^2, \qquad \mathbb{E}[L_{\text{MVO}}] = \frac{1}{2\gamma M}$$</div>
               </div>
               <div class="p1-row" data-step="2">
@@ -750,6 +726,10 @@
             </figure>
           </div>
         </div>
+        <div class="p1-notebar" data-step="3">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$M^*$</strong> stationary break-even window cutoff · <strong>$\chi_1^2$</strong> chi-squared distribution with 1 degree of freedom</span>
+        </div>
         <div class="p1-bridge" data-step="3">
           <span class="p1-bridge-tag">NEXT · STEP 6</span>
           <span>Eliminate $(x^* - 0.5)^2$ to reveal the clean economic formula <strong>$M^* = D / \Delta_{\text{CE}}^2$</strong>.</span>
@@ -773,7 +753,7 @@
                 <div class="p1-math">$$\Delta_{\text{CE}} := U(1) - U(0) = \mu_A - \mu_B + \frac{\gamma}{2}(\sigma_B^2 - \sigma_A^2)$$</div>
               </div>
               <div class="p1-row" data-step="2">
-                <div class="p1-lbl"><span class="p1-num">02</span><span>Distance from equal weight (Slide 8)</span></div>
+                <div class="p1-lbl"><span class="p1-num">02</span><span>Distance from equal weight (Slide 7)</span></div>
                 <div class="p1-math">$$x^* - \frac{1}{2} = \frac{\mu_A - \mu_B + \gamma(\sigma_B^2 - \sigma_{AB}) - \frac{\gamma}{2}D}{\gamma D} = \frac{\Delta_{\text{CE}}}{\gamma D}$$</div>
               </div>
               <div class="p1-row p1-result" data-step="3">
@@ -809,6 +789,10 @@
               </div>
             </div>
           </div>
+        </div>
+        <div class="p1-notebar" data-step="1">
+          <span class="p1-notebar-tag">NEW NOTATION</span>
+          <span><strong>$\Delta_{\text{CE}}:=U(1)-U(0)$</strong> standalone certainty-equivalent spread · <strong>$\sqrt{D}$</strong> spread volatility (annualised $\times\sqrt{252}$)</span>
         </div>
         <div class="p1-bridge" data-step="3">
           <span class="p1-bridge-tag">NEXT · PART II</span>
