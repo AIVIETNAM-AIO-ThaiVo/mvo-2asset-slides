@@ -1925,30 +1925,12 @@ html, body {
 }
 
 /* ---------- Slide 12 (Step 3A-bis): Vector anatomy of X_t and e ---------- */
-.p1-vec-split {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 0;
-  align-items: stretch;
-  border-top: 1px solid var(--p1-faint);
-  padding-top: clamp(12px, 1.8vh, 20px);
-}
-
-.p1-vec-col {
+.p1-vec-stage {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(10px, 1.5vh, 16px);
-  min-width: 0;
-}
-
-.p1-vec-col.alg {
-  padding-right: clamp(18px, 2.4vw, 34px);
-}
-
-.p1-vec-col.geo {
-  padding-left: clamp(18px, 2.4vw, 34px);
-  border-left: 1px solid var(--p1-faint);
+  gap: clamp(14px, 2.2vh, 24px);
+  border-top: 1px solid var(--p1-faint);
+  padding-top: clamp(14px, 2vh, 22px);
 }
 
 .p1-vec-head {
@@ -1956,33 +1938,24 @@ html, body {
   align-items: baseline;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--p1-sub);
+  color: var(--chalk-cyan);
 }
-
-.p1-vec-head .p1-num {
-  font-size: 1.2rem;
-  min-width: 1.4em;
-}
-
-.p1-vec-col.alg .p1-vec-head { color: var(--chalk-cyan); }
-.p1-vec-col.alg .p1-vec-head .p1-num { color: var(--chalk-cyan); }
-.p1-vec-col.geo .p1-vec-head { color: var(--emerald); }
-.p1-vec-col.geo .p1-vec-head .p1-num { color: var(--emerald); }
 
 .p1-vec-eq {
-  font-size: clamp(0.88rem, 0.56rem + 0.95vh, 1.1rem);
+  font-size: clamp(1.02rem, 0.68rem + 1.05vh, 1.28rem);
   padding: 2px 0;
 }
 
-.p1-vec-eq .katex-display { margin: 0; text-align: left; }
+.p1-vec-eq .katex-display { margin: 0; text-align: center; }
 
 .p1-vec-fig {
-  margin: 0;
+  margin: 0 auto;
   width: 100%;
+  max-width: 780px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1990,11 +1963,12 @@ html, body {
 
 .p1-vec-cap {
   margin: 0;
-  padding-top: clamp(8px, 1.2vh, 12px);
+  padding-top: clamp(10px, 1.5vh, 16px);
   border-top: 1px solid var(--p1-faint);
-  font-size: 0.86rem;
+  font-size: clamp(0.88rem, 0.78rem + 0.35vh, 0.98rem);
   line-height: 1.5;
   color: #C4D0DF;
+  text-align: center;
 }
 
 .p1-vec-cap strong { color: var(--p1-ink); font-weight: 600; }
@@ -2060,12 +2034,10 @@ html, body {
   .data-layout-side, .kpi-strip-3, .manifesto-grid, .squeeze-cols,
   .setup-grid-4, .boot-grid, .phase-pair,
   .p1-split, .p1-split.t3, .p1-lab, .p1-compare, .p1-pivot, .p1-hero,
-  .p1-verdict, .p1-reasons, .p1-windows, .p1-wcase, .p1-assume, .p1-vec-split {
+  .p1-verdict, .p1-reasons, .p1-windows, .p1-wcase, .p1-assume {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-  .p1-vec-col.alg { padding-right: 0; }
-  .p1-vec-col.geo { padding-left: 0; border-left: none; border-top: 1px solid var(--p1-faint); padding-top: 16px; }
   .p1-row, .p1-mrow {
     grid-template-columns: 1fr;
     row-gap: 6px;
