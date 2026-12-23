@@ -935,9 +935,6 @@ html, body {
   outline: none;
 }
 
-.edge-nav-next.is-end {
-  pointer-events: none;
-}
 
 /* Overview Modal */
 .overview-overlay {

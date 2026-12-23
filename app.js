@@ -88,10 +88,7 @@
     } else {
       btnNext.textContent = 'Next Slide →';
     }
-    if (edgeNext) {
-      const isEnd = currentIndex === totalSlides - 1 && currentStep >= maxStep;
-      edgeNext.classList.toggle('is-end', isEnd);
-    }
+
   }
 
   function goToSlide(idx, revealAll = false) {
@@ -218,7 +215,13 @@
   }
 
   btnNext.addEventListener('click', nextAction);
-  if (edgeNext) edgeNext.addEventListener('click', nextAction);
+  if (edgeNext) {
+    edgeNext.addEventListener('click', nextAction);
+    edgeNext.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      prevAction();
+    });
+  }
   btnPrev.addEventListener('click', prevAction);
   btnRevealAll.addEventListener('click', revealCurrentAll);
   btnOverview.addEventListener('click', openOverview);
