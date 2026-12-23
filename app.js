@@ -1,4 +1,22 @@
 (() => {
+  const deckStage = document.getElementById('deckStage');
+  const STAGE_W = 1600;
+  const STAGE_H = 853;
+  const CHROME_H = 47;
+
+  function fitStage() {
+    if (!deckStage) return;
+    const availW = window.innerWidth;
+    const availH = Math.max(200, window.innerHeight - CHROME_H);
+    const scale = Math.min(availW / STAGE_W, availH / STAGE_H);
+    const offsetX = Math.round((availW - STAGE_W * scale) / 2);
+    const offsetY = Math.round((availH - STAGE_H * scale) / 2);
+    deckStage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+  }
+
+  window.addEventListener('resize', fitStage);
+  document.addEventListener('fullscreenchange', fitStage);
+
   const slides = Array.from(document.querySelectorAll('.slide'));
   const totalSlides = slides.length;
   const slideCounter = document.getElementById('slideCounter');
@@ -235,6 +253,7 @@
         throwOnError: false
       });
     }
+    fitStage();
     initSimulator();
     const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
     const startIdx = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;

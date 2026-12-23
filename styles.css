@@ -38,27 +38,33 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--obsidian);
+  background: #0D1117;
   color: var(--ink-dark);
   font-family: var(--font-grotesk);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Full-bleed viewport stage */
+/* Fixed-ratio 1600x853 slide canvas (scaled uniformly to any viewport) */
 .deck-stage {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1600px;
+  height: 853px;
+  container-type: size;
+  transform-origin: top left;
   overflow: hidden;
+  background: var(--obsidian);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
 }
 
-/* Full-bleed slide container — NO outer border box */
+/* Full-bleed slide container inside fixed canvas */
 .slide {
   position: absolute;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
-  padding: 36px 56px 64px;
+  width: 100%;
+  height: 100%;
+  padding: 36px 56px 20px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -157,7 +163,7 @@ html, body {
 
 .display-title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+  font-size: clamp(1.9rem, 3.1cqw, 2.75rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -231,7 +237,7 @@ html, body {
 
 .cover-headline {
   font-family: var(--font-display);
-  font-size: clamp(2.9rem, 5.2vw, 4.7rem);
+  font-size: clamp(2.9rem, 5.2cqw, 4.7rem);
   font-weight: 900;
   line-height: 0.96;
   letter-spacing: -0.04em;
@@ -314,7 +320,7 @@ html, body {
 
 .split-big-num {
   font-family: var(--font-display);
-  font-size: clamp(3.6rem, 6.2vw, 5.8rem);
+  font-size: clamp(3.6rem, 6.2cqw, 5.8rem);
   font-weight: 900;
   line-height: 0.92;
   letter-spacing: -0.04em;
@@ -405,7 +411,7 @@ html, body {
 
 .mega-stat-num {
   font-family: var(--font-display);
-  font-size: clamp(4.2rem, 6.8vw, 6.4rem);
+  font-size: clamp(4.2rem, 6.8cqw, 6.4rem);
   font-weight: 900;
   line-height: 0.88;
   letter-spacing: -0.045em;
@@ -1193,9 +1199,9 @@ html, body {
   --p1-accent: var(--chalk-cyan);
   --p1-good: var(--emerald);
   --p1-good-ink: #CFF5E8;
-  --p1-math: clamp(1rem, 0.1rem + 2.1vh, 1.6rem);
-  --p1-gap: clamp(14px, 6vh - 16px, 52px);
-  --p1-lblw: clamp(150px, 14vw, 205px);
+  --p1-math: clamp(1rem, 0.1rem + 2.1cqh, 1.6rem);
+  --p1-gap: clamp(14px, 6cqh - 16px, 52px);
+  --p1-lblw: clamp(150px, 14cqw, 205px);
 }
 
 .p1.theme-newsprint {
@@ -1211,7 +1217,7 @@ html, body {
 .p1 .slide-body { justify-content: flex-start; }
 
 .p1 .display-title {
-  font-size: clamp(1.7rem, 0.4rem + 1.5vw + 1.6vh, 2.7rem);
+  font-size: clamp(1.7rem, 0.4rem + 1.5cqw + 1.6cqh, 2.7rem);
   margin-bottom: 0;
 }
 
@@ -1229,7 +1235,7 @@ html, body {
   gap: var(--p1-gap);
 }
 
-.p1-main.airy { --p1-gap: clamp(14px, 3.4vh, 40px); }
+.p1-main.airy { --p1-gap: clamp(14px, 3.4cqh, 40px); }
 
 .p1-head {
   display: flex;
@@ -1238,7 +1244,7 @@ html, body {
 }
 
 .p1-dek {
-  font-size: clamp(0.88rem, 0.62rem + 0.6vh, 1.02rem);
+  font-size: clamp(0.88rem, 0.62rem + 0.6cqh, 1.02rem);
   line-height: 1.5;
   color: var(--p1-sub);
   max-width: 96ch;
@@ -1253,7 +1259,7 @@ html, body {
   font-weight: 800;
   letter-spacing: 0.16em;
   color: var(--p1-sub);
-  margin-bottom: clamp(8px, 1.4vh, 14px);
+  margin-bottom: clamp(8px, 1.4cqh, 14px);
 }
 
 .p1-kicker.gold { color: var(--chalk-yellow); }
@@ -1309,13 +1315,13 @@ html, body {
 .p1-mrow {
   display: grid;
   grid-template-columns: var(--p1-lblw) minmax(0, 1fr);
-  column-gap: clamp(18px, 2.2vw, 36px);
+  column-gap: clamp(18px, 2.2cqw, 36px);
   align-items: center;
-  padding: clamp(10px, 4vh - 12px, 34px) 0;
+  padding: clamp(10px, 4cqh - 12px, 34px) 0;
   border-bottom: 1px solid var(--p1-faint);
 }
 
-.p1-mrow { grid-template-columns: var(--p1-lblw) minmax(0, 1fr) clamp(120px, 12vw, 170px); }
+.p1-mrow { grid-template-columns: var(--p1-lblw) minmax(0, 1fr) clamp(120px, 12cqw, 170px); }
 
 .p1-lbl {
   display: flex;
@@ -1376,7 +1382,7 @@ html, body {
 .p1-ledger.stack .p1-row {
   grid-template-columns: minmax(0, 1fr);
   row-gap: 6px;
-  padding: clamp(9px, 2.6vh - 6px, 24px) 0;
+  padding: clamp(9px, 2.6cqh - 6px, 24px) 0;
 }
 
 .p1-ledger.stack .p1-lbl { align-items: center; }
@@ -1425,7 +1431,7 @@ html, body {
 .p1-forms {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2vw, 30px);
+  gap: clamp(14px, 2cqw, 30px);
 }
 
 .p1-form {
@@ -1455,7 +1461,7 @@ html, body {
 .p1-mres {
   font-size: calc(var(--p1-math) * 1.22);
   border-left: 1px solid var(--p1-faint);
-  padding-left: clamp(14px, 1.6vw, 24px);
+  padding-left: clamp(14px, 1.6cqw, 24px);
   align-self: stretch;
   display: flex;
   align-items: center;
@@ -1475,7 +1481,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding: clamp(12px, 2.2vh, 22px) clamp(12px, 1.3vw, 22px);
+  padding: clamp(12px, 2.2cqh, 22px) clamp(12px, 1.3cqw, 22px);
   border-left: 1px solid var(--p1-faint);
 }
 
@@ -1483,7 +1489,7 @@ html, body {
 
 .p1-a-code {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 0.9rem + 1.3vh, 2rem);
+  font-size: clamp(1.45rem, 0.9rem + 1.3cqh, 2rem);
   font-weight: 800;
   font-style: italic;
   line-height: 1;
@@ -1491,13 +1497,13 @@ html, body {
 }
 
 .p1-a-title {
-  font-size: clamp(0.95rem, 0.45rem + 1vh, 1.12rem);
+  font-size: clamp(0.95rem, 0.45rem + 1cqh, 1.12rem);
   font-weight: 700;
   color: var(--p1-ink);
 }
 
 .p1-a-body {
-  font-size: clamp(0.85rem, 0.4rem + 0.95vh, 1.02rem);
+  font-size: clamp(0.85rem, 0.4rem + 0.95cqh, 1.02rem);
   line-height: 1.5;
   color: var(--p1-sub);
 }
@@ -1513,7 +1519,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding: clamp(22px, 4vh - 4px, 34px) 14px 0 0;
+  padding: clamp(22px, 4cqh - 4px, 34px) 14px 0 0;
   border-top: 1.5px solid rgba(104, 199, 174, 0.42);
 }
 
@@ -1551,14 +1557,14 @@ html, body {
 }
 
 .p1-rail-title {
-  font-size: clamp(0.9rem, 0.4rem + 1vh, 1.08rem);
+  font-size: clamp(0.9rem, 0.4rem + 1cqh, 1.08rem);
   font-weight: 700;
   line-height: 1.3;
   color: var(--p1-ink);
 }
 
 .p1-rail-eq {
-  font-size: clamp(0.8rem, 0.35rem + 0.95vh, 0.98rem);
+  font-size: clamp(0.8rem, 0.35rem + 0.95cqh, 0.98rem);
   line-height: 1.5;
   color: var(--p1-sub);
 }
@@ -1567,7 +1573,7 @@ html, body {
 .p1-compare {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: clamp(18px, 2.4vw, 40px);
+  gap: clamp(18px, 2.4cqw, 40px);
   align-items: stretch;
 }
 
@@ -1602,7 +1608,7 @@ html, body {
 .p1-eqsign {
   align-self: center;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.3rem + 2vh, 2.8rem);
+  font-size: clamp(2rem, 1.3rem + 2cqh, 2.8rem);
   font-weight: 800;
   color: var(--emerald);
   padding-top: 28px;
@@ -1612,8 +1618,8 @@ html, body {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(18px, 2.6vw, 44px);
-  padding: clamp(12px, 2.2vh, 22px) clamp(16px, 1.8vw, 28px);
+  gap: clamp(18px, 2.6cqw, 44px);
+  padding: clamp(12px, 2.2cqh, 22px) clamp(16px, 1.8cqw, 28px);
   border-top: 1.5px solid var(--emerald);
   border-bottom: 1.5px solid var(--emerald);
   background: linear-gradient(90deg, rgba(94, 194, 166, 0.13), rgba(94, 194, 166, 0.04));
@@ -1658,7 +1664,7 @@ html, body {
 .p1-reasons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.8vw, 48px);
+  gap: clamp(20px, 2.8cqw, 48px);
 }
 
 .p1-reason {
@@ -1696,7 +1702,7 @@ html, body {
 .p1-split {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
-  gap: clamp(24px, 3.2vw, 56px);
+  gap: clamp(24px, 3.2cqw, 56px);
   align-items: center;
 }
 
@@ -1706,7 +1712,7 @@ html, body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding-left: clamp(18px, 2.2vw, 36px);
+  padding-left: clamp(18px, 2.2cqw, 36px);
   border-left: 1px solid var(--p1-faint);
 }
 
@@ -1716,7 +1722,7 @@ html, body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 33vh;
+  max-height: 33cqh;
 }
 
 .p1-figcap {
@@ -1736,7 +1742,7 @@ html, body {
 }
 
 .p1-pivot-cell {
-  padding: clamp(10px, 1.8vh, 18px) clamp(14px, 1.6vw, 24px);
+  padding: clamp(10px, 1.8cqh, 18px) clamp(14px, 1.6cqw, 24px);
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--p1-ink);
@@ -1758,7 +1764,7 @@ html, body {
 
 .p1-pivot-vs {
   align-self: center;
-  padding: 0 clamp(12px, 1.6vw, 24px);
+  padding: 0 clamp(12px, 1.6cqw, 24px);
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-style: italic;
@@ -1771,19 +1777,19 @@ html, body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 26vh;
+  max-height: 26cqh;
   margin: 0 auto;
 }
 
 .p1-decomp {
   text-align: center;
-  font-size: clamp(1.15rem, 0.6rem + 1.7vh, 1.65rem);
+  font-size: clamp(1.15rem, 0.6rem + 1.7cqh, 1.65rem);
 }
 
 .p1-decomp .katex-display > .katex { text-align: center; }
 
 .p1-decomp-def {
-  margin-top: clamp(4px, 1vh, 10px);
+  margin-top: clamp(4px, 1cqh, 10px);
   font-size: 0.86rem;
   color: var(--p1-sub);
 }
@@ -1793,13 +1799,13 @@ html, body {
 .p1-windows {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 72px);
+  gap: clamp(28px, 4cqw, 72px);
 }
 
 .p1-wcase {
   display: grid;
-  grid-template-columns: clamp(140px, 15vw, 210px) minmax(0, 1fr);
-  gap: clamp(14px, 1.6vw, 24px);
+  grid-template-columns: clamp(140px, 15cqw, 210px) minmax(0, 1fr);
+  gap: clamp(14px, 1.6cqw, 24px);
   align-items: center;
   padding-top: 12px;
   border-top: 1px solid var(--p1-rule);
@@ -1829,19 +1835,19 @@ html, body {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(20px, 3vw, 52px);
-  padding: clamp(10px, 2vh, 20px) clamp(16px, 1.8vw, 28px);
+  gap: clamp(20px, 3cqw, 52px);
+  padding: clamp(10px, 2cqh, 20px) clamp(16px, 1.8cqw, 28px);
   border-top: 2px solid var(--emerald);
   border-bottom: 2px solid var(--emerald);
   background: linear-gradient(90deg, rgba(94, 194, 166, 0.15), rgba(94, 194, 166, 0.03));
 }
 
-.p1-hero-eq { font-size: clamp(1.3rem, 0.7rem + 1.9vh, 1.85rem); }
+.p1-hero-eq { font-size: clamp(1.3rem, 0.7rem + 1.9cqh, 1.85rem); }
 .p1-hero-eq .katex { color: var(--p1-good-ink); }
 
 .p1-hero-note {
   max-width: 52ch;
-  padding-left: clamp(16px, 2vw, 30px);
+  padding-left: clamp(16px, 2cqw, 30px);
   border-left: 1px solid var(--p1-rule);
   font-size: 0.9rem;
   line-height: 1.5;
@@ -1864,7 +1870,7 @@ html, body {
 
 .p1-chi-n {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 0.9rem + 1.5vh, 2rem);
+  font-size: clamp(1.45rem, 0.9rem + 1.5cqh, 2rem);
   font-weight: 800;
   line-height: 1;
   color: var(--coral);
@@ -1889,13 +1895,13 @@ html, body {
 .p1-lab {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: clamp(24px, 3.4vw, 60px);
+  gap: clamp(24px, 3.4cqw, 60px);
   align-items: center;
 }
 
 .p1-lab .sim-terminal {
-  padding: clamp(16px, 2.6vh, 26px) clamp(18px, 1.8vw, 28px);
-  gap: clamp(10px, 1.8vh, 16px);
+  padding: clamp(16px, 2.6cqh, 26px) clamp(18px, 1.8cqw, 28px);
+  gap: clamp(10px, 1.8cqh, 16px);
 }
 
 .p1-lab .sim-terminal .katex { color: inherit; }
@@ -1922,7 +1928,7 @@ html, body {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin-top: clamp(10px, 1.8vh, 18px);
+  margin-top: clamp(10px, 1.8cqh, 18px);
   padding-top: 10px;
   padding-bottom: 4px;
   border-top: 1px solid var(--p1-faint);
@@ -1951,7 +1957,7 @@ html, body {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 6px 12px;
-  margin-top: clamp(6px, 1.1vh, 12px);
+  margin-top: clamp(6px, 1.1cqh, 12px);
   padding: 6px 12px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--p1-faint);
@@ -1982,16 +1988,16 @@ html, body {
 .theme-newsprint .p1-notebar-tag { color: var(--fed-green); }
 
 .p1-notebar + .p1-bridge {
-  margin-top: clamp(6px, 1vh, 10px);
+  margin-top: clamp(6px, 1cqh, 10px);
 }
 
 /* ---------- Slide 12 (Step 3A-bis): Vector anatomy of X_t and e ---------- */
 .p1-vec-stage {
   display: flex;
   flex-direction: column;
-  gap: clamp(14px, 2.2vh, 24px);
+  gap: clamp(14px, 2.2cqh, 24px);
   border-top: 1px solid var(--p1-faint);
-  padding-top: clamp(14px, 2vh, 22px);
+  padding-top: clamp(14px, 2cqh, 22px);
 }
 
 .p1-vec-head {
@@ -2007,7 +2013,7 @@ html, body {
 }
 
 .p1-vec-eq {
-  font-size: clamp(1.02rem, 0.68rem + 1.05vh, 1.28rem);
+  font-size: clamp(1.02rem, 0.68rem + 1.05cqh, 1.28rem);
   padding: 2px 0;
 }
 
@@ -2028,7 +2034,7 @@ html, body {
   grid-template-columns: auto auto auto auto;
   align-items: start;
   justify-content: center;
-  column-gap: clamp(12px, 1.8vw, 22px);
+  column-gap: clamp(12px, 1.8cqw, 22px);
   width: 100%;
 }
 
@@ -2097,7 +2103,7 @@ html, body {
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: clamp(12px, 1.5vw, 20px);
+  gap: clamp(12px, 1.5cqw, 20px);
 }
 
 .p1-vdiag-band {
@@ -2262,9 +2268,9 @@ html, body {
 
 .p1-vec-cap {
   margin: 0;
-  padding-top: clamp(10px, 1.5vh, 16px);
+  padding-top: clamp(10px, 1.5cqh, 16px);
   border-top: 1px solid var(--p1-faint);
-  font-size: clamp(0.88rem, 0.78rem + 0.35vh, 0.98rem);
+  font-size: clamp(0.88rem, 0.78rem + 0.35cqh, 0.98rem);
   line-height: 1.5;
   color: #C4D0DF;
   text-align: center;
@@ -2322,31 +2328,8 @@ html, body {
 .p1-svg .line-y { stroke: var(--chalk-yellow); stroke-width: 2.2; }
 .p1-svg .line-c { fill: none; stroke: var(--chalk-cyan); stroke-width: 2.6; stroke-linejoin: round; }
 
-/* ==================== RESPONSIVE (MOBILE 390PX) ==================== */
-@media (max-width: 900px) {
-  .slide {
-    padding: 18px 18px 56px;
-    overflow-y: auto;
-  }
-  .cover-grid, .split-full, .ed-3col, .gap-grid,
-  .remarks-3col, .arena-banner,
-  .data-layout-side, .kpi-strip-3, .manifesto-grid, .squeeze-cols,
-  .setup-grid-4, .boot-grid, .phase-pair,
-  .p1-split, .p1-split.t3, .p1-lab, .p1-compare, .p1-pivot, .p1-hero,
-  .p1-verdict, .p1-reasons, .p1-windows, .p1-wcase, .p1-assume {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .p1-row, .p1-mrow {
-    grid-template-columns: 1fr;
-    row-gap: 6px;
-  }
-  .p1-rail { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
-  .p1-forms { flex-direction: column; align-items: flex-start; }
-  .p1-math, .p1-mres { overflow-x: auto; }
-  .p1-figure { border-left: none; padding-left: 0; }
-  .p1-a { border-left: none; padding-left: 0; }
-  .arena-kpis { grid-template-columns: repeat(2, 1fr); }
+/* ==================== COMPACT TOOLBAR ONLY (SLIDES SCALE UNIFORMLY) ==================== */
+@media (max-width: 720px) {
   .hide-mobile { display: none; }
   .deck-controls { padding: 0 12px; }
 }
@@ -2358,12 +2341,12 @@ html, body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  gap: clamp(14px, 2.4vh, 24px);
-  padding: clamp(28px, 5vh, 48px) clamp(36px, 4vw, 60px) clamp(16px, 3vh, 28px);
+  gap: clamp(14px, 2.4cqh, 24px);
+  padding: clamp(28px, 5cqh, 48px) clamp(36px, 4cqw, 60px) clamp(16px, 3cqh, 28px);
   min-height: 0;
 }
 .hook-head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.hook-title { margin: 0; font-size: clamp(3rem, 3vw + 4vh, 5.4rem); }
+.hook-title { margin: 0; font-size: clamp(3rem, 3cqw + 4cqh, 5.4rem); }
 .hook-meme {
   margin: 0;
   line-height: 0;
@@ -2374,7 +2357,7 @@ html, body {
 .hook-meme-light { border-color: var(--ink-dark); }
 .hook-meme img {
   display: block;
-  width: clamp(200px, 38vh, 340px);
+  width: clamp(200px, 38cqh, 340px);
   aspect-ratio: 1 / 1;
   height: auto;
   object-fit: cover;
@@ -2414,7 +2397,7 @@ html, body {
   align-items: center;
   min-height: 0;
 }
-.audit-layout .chart-stage img { max-height: 58vh; }
+.audit-layout .chart-stage img { max-height: 58cqh; }
 .audit-score { display: flex; flex-direction: column; gap: 10px; }
 .audit-thresh {
   display: flex;
@@ -2478,7 +2461,7 @@ html, body {
   align-items: center;
 }
 .vs-chart { padding: 4px 8px; }
-.vs-chart img { max-height: 27vh; width: 100%; margin: 0 auto; }
+.vs-chart img { max-height: 32cqh; width: 100%; margin: 0 auto; }
 .vs-caption {
   color: #94A3B8;
   border-top-color: rgba(255, 255, 255, 0.16);
@@ -2536,11 +2519,4 @@ html, body {
 .vs-table tr.vs-verdict td.vs-ok { color: var(--emerald); }
 .vs-table tr.vs-verdict td.vs-bad { color: var(--coral); }
 
-@media (max-width: 900px) {
-  .audit-layout, .vs-top { grid-template-columns: 1fr; }
-  .hook-meme img { height: auto; width: 100%; }
-  .vs-table { table-layout: auto; }
-}
-@media (min-height: 860px) and (min-width: 901px) {
-  .vs-chart img { max-height: 33vh; }
-}
+
