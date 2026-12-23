@@ -6,6 +6,7 @@
   const progressFill = document.getElementById('progressFill');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
+  const edgeNext = document.getElementById('edgeNext');
   const btnRevealAll = document.getElementById('btnRevealAll');
   const btnOverview = document.getElementById('btnOverview');
   const btnCloseOverview = document.getElementById('btnCloseOverview');
@@ -59,6 +60,11 @@
       btnNext.textContent = 'Next Step →';
     } else {
       btnNext.textContent = 'Next Slide →';
+    }
+    if (edgeNext) {
+      const isEnd = currentIndex === totalSlides - 1 && currentStep >= maxStep;
+      edgeNext.classList.toggle('is-end', isEnd);
+      edgeNext.title = currentStep < maxStep ? 'Next Step (→)' : 'Next Slide (→)';
     }
   }
 
@@ -186,6 +192,7 @@
   }
 
   btnNext.addEventListener('click', nextAction);
+  if (edgeNext) edgeNext.addEventListener('click', nextAction);
   btnPrev.addEventListener('click', prevAction);
   btnRevealAll.addEventListener('click', revealCurrentAll);
   btnOverview.addEventListener('click', openOverview);
