@@ -14,8 +14,17 @@
     deckStage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
   }
 
+  function scheduleFitStage() {
+    fitStage();
+    requestAnimationFrame(fitStage);
+    setTimeout(fitStage, 120);
+  }
+
   window.addEventListener('resize', fitStage);
-  document.addEventListener('fullscreenchange', fitStage);
+  document.addEventListener('fullscreenchange', scheduleFitStage);
+  if (window.ResizeObserver) {
+    new ResizeObserver(fitStage).observe(document.documentElement);
+  }
 
   const slides = Array.from(document.querySelectorAll('.slide'));
   const totalSlides = slides.length;
