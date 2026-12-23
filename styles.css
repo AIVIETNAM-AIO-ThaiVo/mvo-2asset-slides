@@ -910,7 +910,7 @@ html, body {
 }
 .ctrl-btn.primary:hover { background: #D9FF4D; }
 
-/* Right-edge click-to-advance zone */
+/* Right-edge invisible click-to-advance zone */
 .edge-nav-next {
   position: fixed;
   top: 0;
@@ -922,53 +922,21 @@ html, body {
   padding: 0;
   margin: 0;
   background: transparent;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 12px;
-  transition: background 0.2s ease, opacity 0.2s ease;
+  cursor: default;
+  outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.edge-nav-next:hover {
-  background: linear-gradient(to left, rgba(15, 23, 42, 0.24), transparent);
-}
-
-.edge-nav-next:focus-visible {
-  outline: 2px solid var(--acid-lime);
-  outline-offset: -2px;
-}
-
-.edge-nav-icon {
-  width: 32px;
-  height: 52px;
-  border-radius: 999px;
-  background: rgba(10, 10, 12, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #E2E8F0;
-  font-size: 1.55rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: translateX(6px);
-  transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-  pointer-events: none;
-}
-
-.edge-nav-next:hover .edge-nav-icon,
-.edge-nav-next:focus-visible .edge-nav-icon {
-  opacity: 0.92;
-  transform: translateX(0);
-  border-color: rgba(190, 242, 100, 0.55);
-  color: var(--acid-lime);
+.edge-nav-next:hover,
+.edge-nav-next:focus,
+.edge-nav-next:focus-visible,
+.edge-nav-next:active {
+  background: transparent;
+  outline: none;
 }
 
 .edge-nav-next.is-end {
   pointer-events: none;
-  opacity: 0;
 }
 
 /* Overview Modal */

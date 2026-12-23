@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=20261223" />
+  <link rel="stylesheet" href="styles.css?v=20261223b" />
 </head>
 <body>
   <main class="deck-stage" id="deckStage">
@@ -1307,10 +1307,8 @@
 
   </main>
 
-  <!-- Right-edge click zone for advancing slides -->
-  <button class="edge-nav-next" id="edgeNext" type="button" aria-label="Next step or slide" title="Next Step / Next Slide (→)">
-    <span class="edge-nav-icon" aria-hidden="true">›</span>
-  </button>
+  <!-- Right-edge invisible click zone for advancing slides -->
+  <button class="edge-nav-next" id="edgeNext" type="button" aria-label="Next step or slide"></button>
 
   <!-- Minimal Floating Chrome -->
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -1337,6 +1335,6 @@
     <div class="overview-grid" id="overviewGrid"></div>
   </div>
 
-  <script src="app.js?v=20261223"></script>
+  <script src="app.js?v=20261223b"></script>
 </body>
 </html>

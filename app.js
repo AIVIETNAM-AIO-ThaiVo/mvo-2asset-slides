@@ -91,7 +91,6 @@
     if (edgeNext) {
       const isEnd = currentIndex === totalSlides - 1 && currentStep >= maxStep;
       edgeNext.classList.toggle('is-end', isEnd);
-      edgeNext.title = currentStep < maxStep ? 'Next Step (→)' : 'Next Slide (→)';
     }
   }
 
